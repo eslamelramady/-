@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PR &amp; Outreach — Hult Prize Tanta Campus Hackathon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0413; --bg2:#120623; --panel:#1a0b2e; --panel2:#211040; --line:rgba(255,45,138,.20); --line2:rgba(255,45,138,.4);
+  --mag:#ff2d8a; --mag2:#e5007d; --pink:#ff6fb0; --gold:#ffb020; --cyan:#3ee0ff; --lime:#a8e635; --vio:#8b5cf6;
+  --txt:#f7eefb; --mut:#bda9cf; --dim:#84719c;
+  --dur:600ms; --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg); color:var(--txt); overflow:hidden; position:relative;
+  font-family:'Inter',system-ui,sans-serif; font-size:16px; -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.mono{font-family:'JetBrains Mono',monospace}
+.disp{font-family:'Bebas Neue',sans-serif;letter-spacing:.02em}
+.grotesk{font-family:'Space Grotesk',sans-serif}
+::selection{background:var(--mag);color:#fff}
+
+/* ===== backdrop ===== */
+.backdrop{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.backdrop .mesh{position:absolute;inset:-20%;
+  background:
+   radial-gradient(44% 36% at 84% 6%, rgba(255,45,138,.28), transparent 62%),
+   radial-gradient(40% 40% at 10% 26%, rgba(139,92,246,.26), transparent 64%),
+   radial-gradient(46% 44% at 50% 98%, rgba(62,224,255,.14), transparent 66%),
+   radial-gradient(26% 26% at 92% 74%, rgba(255,176,32,.14), transparent 66%);}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.4;mix-blend-mode:screen}
+.b1{width:48vw;height:48vw;background:var(--mag2);top:-14vw;right:-10vw;animation:dr1 26s ease-in-out infinite}
+.b2{width:42vw;height:42vw;background:var(--vio);bottom:-12vw;left:-9vw;animation:dr2 32s ease-in-out infinite}
+.b3{width:32vw;height:32vw;background:var(--cyan);top:42%;left:40%;opacity:.18;animation:dr3 38s ease-in-out infinite}
+@keyframes dr1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-7vw,6vw) scale(1.15)}}
+@keyframes dr2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(8vw,-5vw) scale(1.1)}}
+@keyframes dr3{0%,100%{transform:translate(0,0)}50%{transform:translate(-9vw,-7vw)}}
+body.no-ambient .blob{animation:none;opacity:.22}
+.grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ===== stage & slides ===== */
+#stage{position:relative;z-index:1;width:100vw;height:100vh;height:100dvh}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+  padding:calc(var(--pad) + 34px) var(--pad) calc(var(--pad) + 46px);
+  opacity:0;visibility:hidden;pointer-events:none;overflow:hidden}
+.slide.active{opacity:1;visibility:visible;pointer-events:auto;z-index:2}
+.slide.anim{will-change:transform,opacity}
+.wm{position:absolute;bottom:-.12em;right:-.02em;font-family:'Bebas Neue';font-size:34vh;line-height:1;
+  color:rgba(255,45,138,.06);pointer-events:none;user-select:none;z-index:0}
+.slide>*{position:relative;z-index:1}
+
+/* slide top label */
+.stop{position:absolute;top:22px;left:var(--pad);right:var(--pad);display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:3}
+.brandchip{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.14em;
+  color:var(--pink);background:rgba(255,45,138,.1);border:1px solid var(--line);padding:6px 12px;border-radius:99px;text-transform:uppercase}
+.brandchip .dot{width:7px;height:7px;border-radius:50%;background:var(--mag);box-shadow:0 0 10px var(--mag)}
+.stepchip{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+
+/* shared type */
+.kicker{display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono';font-size:12px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--cyan);margin-bottom:16px}
+.kicker::before{content:"";width:30px;height:2px;background:linear-gradient(90deg,var(--mag),var(--cyan))}
+h1.giant{font-family:'Bebas Neue';font-size:clamp(52px,11vw,150px);line-height:.94;letter-spacing:.01em;font-weight:400}
+h2.title{font-family:'Space Grotesk';font-weight:700;font-size:clamp(30px,5.2vw,58px);letter-spacing:-.02em;line-height:1.06}
+.sub{color:var(--mut);font-size:clamp(15px,1.9vw,19px);max-width:62ch;margin-top:14px;line-height:1.7}
+.grad{background:linear-gradient(120deg,var(--mag),var(--pink) 45%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad2{background:linear-gradient(120deg,var(--cyan),var(--mag));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hint{margin-top:26px;display:inline-flex;align-items:center;gap:10px;color:var(--dim);font-size:14px}
+.hint .kbd{font-family:'JetBrains Mono';font-size:12px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:7px;padding:3px 8px;color:var(--txt)}
+
+/* ===== cover ===== */
+.cover{align-items:flex-start}
+.cover .tag{display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono';font-size:12px;letter-spacing:.2em;
+  color:var(--gold);border:1px solid rgba(255,176,32,.4);background:rgba(255,176,32,.08);padding:8px 16px;border-radius:99px;text-transform:uppercase;margin-bottom:26px}
+.cover .role{margin-top:30px;display:flex;align-items:center;gap:14px;color:var(--mut);font-size:15px}
+.cover .role .av{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--mag),var(--vio));display:grid;place-items:center;font-family:'Bebas Neue';font-size:20px;color:#fff;box-shadow:0 10px 26px -8px var(--mag)}
+.cover .role b{color:var(--txt);display:block;font-size:16px}
+.cover .role span{font-size:13px;color:var(--dim)}
+.counter-big{position:absolute;right:var(--pad);bottom:calc(var(--pad) + 40px);text-align:right;z-index:2}
+.counter-big .n{font-family:'Bebas Neue';font-size:clamp(60px,9vw,120px);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,45,138,.55)}
+.counter-big .t{font-family:'JetBrains Mono';font-size:12px;color:var(--dim);letter-spacing:.16em;margin-top:6px}
+
+/* ===== event ticket ===== */
+.eventwrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,64px);align-items:center}
+.ticket{position:relative;background:linear-gradient(150deg,#1c0d33,#120623);border:1px solid var(--line2);
+  border-radius:22px;padding:30px 30px 26px;box-shadow:0 30px 70px -30px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.05);transform:rotate(-1.4deg)}
+.ticket::before,.ticket::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:var(--bg);top:50%;transform:translateY(-50%);border:1px solid var(--line2)}
+.ticket::before{left:-14px}.ticket::after{right:-14px}
+.ticket .adm{display:flex;justify-content:space-between;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.2em;color:var(--gold);border-bottom:1px dashed rgba(255,176,32,.4);padding-bottom:12px;margin-bottom:16px}
+.ticket h3{font-family:'Bebas Neue';font-size:clamp(34px,4.4vw,54px);line-height:1;color:var(--txt)}
+.ticket .venue{color:var(--pink);font-weight:600;margin-top:6px;font-size:15px}
+.ticket .perf{border-top:1px dashed rgba(255,45,138,.4);margin:18px 0 16px}
+.ticket .meta{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}
+.ticket .meta .k{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.ticket .meta .v{font-size:14px;color:var(--txt);margin-top:3px}
+.ticket .stamp{position:absolute;right:22px;top:22px;width:74px;height:74px;border-radius:50%;border:2px solid var(--gold);
+  display:grid;place-items:center;text-align:center;font-family:'Bebas Neue';color:var(--gold);font-size:20px;line-height:1;transform:rotate(10deg);opacity:.9}
+.ticket .stamp small{display:block;font-size:9px;letter-spacing:.1em}
+.eventinfo .row{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.eventinfo .row:last-child{border:none}
+.eventinfo .ic{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:18px;background:rgba(255,45,138,.12);border:1px solid var(--line)}
+.eventinfo b{display:block;font-size:16px}
+.eventinfo p{color:var(--mut);font-size:14px;margin-top:2px}
+.big24{font-family:'Bebas Neue';font-size:clamp(40px,5vw,64px);line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--cyan)}
+
+/* ===== cards / grids ===== */
+.cards{display:grid;gap:14px}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c5{grid-template-columns:repeat(5,1fr)}
+.cards.c6{grid-template-columns:repeat(3,1fr)}
+.card{background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:18px;
+  padding:20px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);border-color:var(--line2);box-shadow:0 22px 44px -22px rgba(255,45,138,.5)}
+.card .num{font-family:'Bebas Neue';font-size:34px;color:transparent;-webkit-text-stroke:1.2px rgba(255,45,138,.6);line-height:1}
+.card .em{font-size:26px}
+.card h4{font-family:'Space Grotesk';font-size:17px;font-weight:700;margin:10px 0 6px}
+.card p{color:var(--mut);font-size:13.5px;line-height:1.6}
+.card .tagline{margin-top:12px;font-family:'JetBrains Mono';font-size:11px;color:var(--cyan)}
+
+/* people / stakeholder numbered list */
+.people{display:grid;gap:10px}
+.person{display:flex;align-items:center;gap:16px;background:linear-gradient(120deg,rgba(255,45,138,.06),transparent);
+  border:1px solid var(--line);border-radius:16px;padding:13px 18px;transition:.2s}
+.person:hover{border-color:var(--line2);transform:translateX(-6px)}
+.person .pn{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;font-family:'Bebas Neue';font-size:20px;color:#fff;
+  background:linear-gradient(135deg,var(--mag),var(--vio));box-shadow:0 8px 20px -8px var(--mag)}
+.person b{font-size:16px}
+.person span{color:var(--dim);font-size:13px;margin-left:auto;font-family:'JetBrains Mono'}
+.person .role{color:var(--pink);font-size:13px;font-weight:500}
+
+/* ===== tables ===== */
+.tblwrap{overflow:auto;border-radius:16px;border:1px solid var(--line);background:rgba(10,4,19,.5);max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
+thead th{position:sticky;top:0;background:linear-gradient(180deg,var(--panel2),var(--panel));text-align:left;
+  padding:12px 14px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);border-bottom:1px solid var(--line2);white-space:nowrap}
+tbody td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.05);color:#e9def2;vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,45,138,.06)}
+td .pri{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;font-family:'Bebas Neue';font-size:16px;color:#fff;background:linear-gradient(135deg,var(--mag),var(--vio))}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;font-size:12px;font-weight:600;border:1px solid;white-space:nowrap}
+.pill.mag{color:var(--pink);border-color:rgba(255,45,138,.5);background:rgba(255,45,138,.1)}
+.pill.cy{color:var(--cyan);border-color:rgba(62,224,255,.5);background:rgba(62,224,255,.1)}
+.pill.gd{color:var(--gold);border-color:rgba(255,176,32,.5);background:rgba(255,176,32,.1)}
+.pill.lm{color:var(--lime);border-color:rgba(168,230,53,.5);background:rgba(168,230,53,.1)}
+.pill.vi{color:#c4a8ff;border-color:rgba(139,92,246,.5);background:rgba(139,92,246,.12)}
+.pill.dm{color:var(--dim);border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.04)}
+.mono.small{font-size:12px;color:var(--mut)}
+.dots{display:inline-flex;gap:4px;vertical-align:middle}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--mag);box-shadow:0 0 8px rgba(255,45,138,.7)}
+.dots.d2 i:nth-child(3){background:rgba(255,255,255,.15);box-shadow:none}
+.dots.d1 i:nth-child(2),.dots.d1 i:nth-child(3){background:rgba(255,255,255,.15);box-shadow:none}
+.tier{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.08em;padding:4px 10px;border-radius:8px;font-weight:600}
+.tier.core{color:#fff;background:linear-gradient(120deg,var(--mag),var(--vio))}
+.tier.amp{color:#06202a;background:linear-gradient(120deg,var(--cyan),#7ef0ff)}
+.tier.sup{color:#2a1602;background:linear-gradient(120deg,var(--gold),#ffd062)}
+
+/* ===== objective / counters / timeline ===== */
+.objgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.stat{background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.stat .v{font-family:'Bebas Neue';font-size:clamp(38px,4.6vw,58px);line-height:1;color:var(--txt)}
+.stat .v em{font-style:normal;color:var(--mag)}
+.stat .l{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase;margin-top:6px}
+.timeline{margin-top:8px}
+.timeline .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.08);position:relative;overflow:hidden}
+.timeline .bar i{position:absolute;top:0;left:0;bottom:0;width:0;background:linear-gradient(90deg,var(--mag),var(--cyan));border-radius:99px;transition:width 1.4s cubic-bezier(.2,.9,.2,1)}
+.tl-weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.wk{background:rgba(255,45,138,.07);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.wk b{font-family:'JetBrains Mono';font-size:12px;color:var(--cyan);display:block}
+.wk span{font-size:12px;color:var(--mut);display:block;margin-top:5px;line-height:1.4}
+
+/* ===== message slides ===== */
+.msggrid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,3.5vw,48px);align-items:start}
+.letter{background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--line2);border-radius:20px;overflow:hidden;box-shadow:0 26px 60px -30px rgba(0,0,0,.8)}
+.letter .lhead{padding:16px 20px;background:rgba(10,4,19,.5);border-bottom:1px solid var(--line);display:grid;gap:6px}
+.letter .lhead .row{display:flex;gap:10px;font-size:13px;align-items:baseline}
+.letter .lhead .k{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase;width:70px;flex:none}
+.letter .lhead .v{color:var(--txt)}
+.letter .lhead .v.hl{color:var(--gold)}
+.letter .lbody{padding:20px 22px;display:grid;gap:13px;font-size:14.5px;line-height:1.7;color:#e9def2}
+.letter .lbody .blk{position:relative;padding-left:16px}
+.letter .lbody .blk::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:2px;background:linear-gradient(180deg,var(--mag),var(--cyan))}
+.letter .lbody .blk b{color:var(--pink);font-weight:600}
+.sidecol{display:grid;gap:14px}
+.info{background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:18px}
+.info h5{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.info ul{list-style:none;display:grid;gap:9px}
+.info li{display:flex;gap:10px;font-size:13.5px;color:var(--mut);align-items:flex-start}
+.info li::before{content:"◆";color:var(--mag);font-size:11px;line-height:1.7}
+.info li b{color:var(--txt);font-weight:600}
+
+/* scenario cards */
+.scen3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+.scen{border-radius:18px;padding:22px;border:1px solid var(--line);background:linear-gradient(160deg,var(--panel),var(--bg2));position:relative;overflow:hidden;transition:.25s}
+.scen:hover{transform:translateY(-6px)}
+.scen .big{font-family:'Bebas Neue';font-size:44px;line-height:1}
+.scen.a .big{color:var(--lime)} .scen.a{border-color:rgba(168,230,53,.4)}
+.scen.b .big{color:var(--gold)} .scen.b{border-color:rgba(255,176,32,.4)}
+.scen.c .big{color:#ff7b8a} .scen.c{border-color:rgba(255,123,138,.4)}
+.scen h4{font-size:17px;margin:10px 0 6px;font-weight:700}
+.scen p{color:var(--mut);font-size:13.5px;line-height:1.6}
+
+/* reply bullets slide */
+.reply{display:grid;gap:12px;margin-top:6px}
+.rline{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(120deg,rgba(255,45,138,.06),transparent);
+  border:1px solid var(--line);border-radius:14px;padding:15px 18px}
+.rline .rn{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;font-family:'Bebas Neue';font-size:16px;color:#fff;background:linear-gradient(135deg,var(--mag),var(--vio))}
+.rline p{font-size:15px;color:#e9def2;line-height:1.6}
+.rline p b{color:var(--pink)}
+.callout{margin-top:22px;padding:16px 20px;border-radius:16px;border:1px solid;font-size:14px;display:flex;gap:12px;align-items:flex-start}
+.callout.good{border-color:rgba(168,230,53,.4);background:rgba(168,230,53,.08);color:#dff5b6}
+.callout.wait{border-color:rgba(255,176,32,.4);background:rgba(255,176,32,.08);color:#ffe6b8}
+.callout.bad{border-color:rgba(255,123,138,.4);background:rgba(255,123,138,.08);color:#ffd2d7}
+
+/* decision cards */
+.decisions{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.decision{background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;gap:14px}
+.decision .dn{width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;font-family:'Bebas Neue';font-size:19px;color:#fff;background:linear-gradient(135deg,var(--mag),var(--vio))}
+.decision b{font-size:15.5px;display:block;margin-bottom:4px}
+.decision p{color:var(--mut);font-size:13px;line-height:1.55}
+
+/* columns helper */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);align-items:start}
+.col-title{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+
+/* thank you */
+.thanks{align-items:center;text-align:center;justify-content:center}
+.thanks h1{font-family:'Bebas Neue';font-size:clamp(64px,13vw,180px);line-height:.95}
+.thanks .sub{margin:18px auto 0;text-align:center}
+.thanks .actions{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:14px;font-weight:600;font-size:15px;transition:.22s;border:1px solid transparent}
+.btn.p{background:linear-gradient(120deg,var(--mag),var(--vio));color:#fff;box-shadow:0 14px 34px -12px var(--mag)}
+.btn.p:hover{transform:translateY(-3px)}
+.btn.s{background:rgba(255,255,255,.04);border-color:var(--line2);color:var(--txt)}
+.btn.s:hover{border-color:var(--cyan);transform:translateY(-3px)}
+
+/* ===== HUD ===== */
+.hud{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:14px;
+  padding:12px 20px;background:linear-gradient(180deg,transparent,rgba(10,4,19,.9));backdrop-filter:blur(8px)}
+.hud .left{display:flex;align-items:center;gap:8px}
+.hnav{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--txt);font-size:18px;transition:.18s}
+.hnav:hover{background:rgba(255,45,138,.2);border-color:var(--line2);transform:translateY(-2px)}
+.hud .center{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.hud .track{height:4px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.hud .track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mag),var(--cyan));transition:width .45s cubic-bezier(.2,.9,.2,1)}
+.hud .label{display:flex;justify-content:space-between;font-family:'JetBrains Mono';font-size:11px;color:var(--dim);letter-spacing:.1em}
+.hud .label .t{color:var(--mut);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+.hud .right{display:flex;align-items:center;gap:8px}
+.hbtn{height:40px;min-width:40px;padding:0 12px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--mut);font-size:15px;transition:.18s}
+.hbtn:hover{color:var(--txt);border-color:var(--line2);transform:translateY(-2px)}
+.hbtn.on{background:rgba(255,45,138,.2);border-color:var(--mag);color:var(--pink)}
+.hbtn .txt{font-size:12px;font-family:'JetBrains Mono'}
+.progress-num{font-family:'JetBrains Mono';font-size:12px;color:var(--mut)}
+.progress-num b{color:var(--pink)}
+
+/* ===== overlays: overview / settings ===== */
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(6,2,12,.86);backdrop-filter:blur(14px);
+  opacity:0;visibility:hidden;transition:.3s;display:flex;flex-direction:column}
+.overlay.open{opacity:1;visibility:visible}
+.ov-head{display:flex;align-items:center;justify-content:space-between;padding:20px 26px;border-bottom:1px solid var(--line)}
+.ov-head h3{font-family:'Space Grotesk';font-size:20px}
+.ov-close{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);display:grid;place-items:center;font-size:16px}
+.ov-body{flex:1;overflow:auto;padding:26px}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.thumb{border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,var(--panel),var(--bg2));padding:16px;cursor:pointer;transition:.2s;position:relative;overflow:hidden}
+.thumb:hover{transform:translateY(-4px);border-color:var(--mag)}
+.thumb.cur{border-color:var(--mag);box-shadow:0 0 0 2px rgba(255,45,138,.4)}
+.thumb .tn{font-family:'JetBrains Mono';font-size:11px;color:var(--cyan);letter-spacing:.12em}
+.thumb .tt{font-size:14px;font-weight:600;margin-top:8px;line-height:1.4}
+.thumb .bar{height:3px;border-radius:99px;background:linear-gradient(90deg,var(--mag),var(--cyan));margin-top:14px;opacity:.6}
+.thumb.cur .bar{opacity:1}
+
+/* settings */
+.set-panel{width:min(420px,94vw);margin-left:auto;height:100%;background:linear-gradient(160deg,#160a28,#0d0519);
+  border-left:1px solid var(--line2);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.9,.2,1)}
+.overlay.open .set-panel{transform:none}
+.set-body{padding:22px 26px;display:grid;gap:24px;overflow:auto}
+.set-group .gt{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{padding:9px 14px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--mut);font-size:13px;transition:.18s}
+.seg button:hover{color:var(--txt);border-color:var(--line2)}
+.seg button.on{background:linear-gradient(120deg,var(--mag),var(--vio));border-color:transparent;color:#fff;box-shadow:0 8px 20px -8px var(--mag)}
+.set-note{font-size:12px;color:var(--dim);line-height:1.6;border-top:1px solid var(--line);padding-top:16px}
+
+/* rotate hint */
+.rotate{position:fixed;inset:0;z-index:80;background:rgba(6,2,12,.95);display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;text-align:center;padding:20px}
+.rotate .ic{font-size:50px;animation:rot 2.2s ease-in-out infinite}
+@keyframes rot{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
+@media (orientation:portrait) and (max-width:640px){ .rotate.show{display:flex} }
+
+/* noscript */
+.ns{position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:30px;text-align:center;color:var(--mut)}
+
+/* transition keyframes */
+.slide.anim{animation-duration:var(--dur);animation-fill-mode:both;animation-timing-function:cubic-bezier(.3,.8,.2,1)}
+.in-wipe-f{animation-name:inWipeF}.out-wipe-f{animation-name:outWipeF}
+.in-wipe-b{animation-name:inWipeB}.out-wipe-b{animation-name:outWipeB}
+.in-push-f{animation-name:inPushF}.out-push-f{animation-name:outPushF}
+.in-push-b{animation-name:inPushB}.out-push-b{animation-name:outPushB}
+.in-zoom-f,.in-zoom-b{animation-name:inZoom}.out-zoom-f,.out-zoom-b{animation-name:outZoom}
+.in-bounce-f{animation-name:inBounceF;animation-timing-function:linear}.out-bounce-f{animation-name:outWipeF}
+.in-bounce-b{animation-name:inBounceB;animation-timing-function:linear}.out-bounce-b{animation-name:outWipeB}
+@keyframes inWipeF{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
+@keyframes outWipeF{from{opacity:1;transform:none}to{opacity:0;transform:translateX(-46px)}}
+@keyframes inWipeB{from{opacity:0;transform:translateX(-46px)}to{opacity:1;transform:none}}
+@keyframes outWipeB{from{opacity:1;transform:none}to{opacity:0;transform:translateX(46px)}}
+@keyframes inPushF{from{opacity:0;transform:translateX(100%)}to{opacity:1;transform:none}}
+@keyframes outPushF{from{opacity:1;transform:none}to{opacity:0;transform:translateX(-100%)}}
+@keyframes inPushB{from{opacity:0;transform:translateX(-100%)}to{opacity:1;transform:none}}
+@keyframes outPushB{from{opacity:1;transform:none}to{opacity:0;transform:translateX(100%)}}
+@keyframes inZoom{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes outZoom{from{opacity:1;transform:none}to{opacity:0;transform:scale(1.08)}}
+@keyframes inBounceF{0%{opacity:0;transform:translateX(90px)}55%{opacity:1;transform:translateX(-14px)}78%{transform:translateX(6px)}100%{opacity:1;transform:none}}
+@keyframes inBounceB{0%{opacity:0;transform:translateX(-90px)}55%{opacity:1;transform:translateX(14px)}78%{transform:translateX(-6px)}100%{opacity:1;transform:none}}
+
+/* responsive */
+@media (max-width:920px){
+  .eventwrap,.objgrid,.msggrid,.split{grid-template-columns:1fr}
+  .cards.c5{grid-template-columns:repeat(2,1fr)}
+  .cards.c3,.scen3{grid-template-columns:1fr 1fr}
+  .decisions{grid-template-columns:1fr}
+  .wm{font-size:22vh}
+  .counter-big{display:none}
+}
+@media (max-width:600px){
+  .cards.c3,.scen3,.cards.c2{grid-template-columns:1fr}
+  .cards.c5{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .tl-weeks{grid-template-columns:1fr 1fr}
+  .hud .label .t{display:none}
+  .hbtn .txt{display:none}
+  .slide{padding-top:70px}
+}
+</style>
+</head>
+<body>
+
+<div class="backdrop" aria-hidden="true">
+  <div class="mesh"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grain"></div>
+</div>
+
+<div id="stage">
+
+  <!-- 01 COVER -->
+  <section class="slide cover active" data-title="Cover">
+    <div class="wm">01</div>
+    <div class="stop"><span class="brandchip"><span class="dot"></span>Hult Prize · Hackathon</span><span class="stepchip">Task 2 · PR &amp; Outreach Plan</span></div>
+    <span class="tag">✦ PR &amp; Outreach</span>
+    <h1 class="giant">PR &amp; <span class="grad">Outreach</span><br>Plan</h1>
+    <div class="sub">Hult Prize Tanta Campus Hackathon — who we reach out to, the right person in each place, the three messages, the follow-up, the tracker, and how we handle every reply.</div>
+    <div class="role"><span class="av">E</span><span><b>Eslam Elramady</b><span>PR Lead · 2026</span></span></div>
+    <div class="hint"><span class="kbd">←</span><span class="kbd">→</span> or swipe to begin</div>
+    <div class="counter-big"><div class="n">01</div><div class="t">/ <span data-total>18</span> SLIDES</div></div>
+  </section>
+
+  <!-- 02 AGENDA -->
+  <section class="slide" data-title="Agenda">
+    <div class="wm">02</div>
+    <div class="stop"><span class="brandchip"><span class="dot"></span>Hult Prize · Hackathon</span><span class="stepchip">Agenda</span></div>
+    <div class="kicker">What this plan covers</div>
+    <h2 class="title">Six steps, <span class="grad">one story</span></h2>
+    <div class="cards c3" style="margin-top:30px">
+      <div class="card"><div class="num">1</div><h4>Target Selection</h4><p>Five organizations from our stakeholder list, ranked by priority.</p></div>
+      <div class="card"><div class="num">2</div><h4>Contact Research</h4><p>The right person inside each one, and how to reach them.</p></div>
+      <div class="card"><div class="num">3</div><h4>Outreach Messages</h4><p>Three tailored templates: partner, sponsor, speaker.</p></div>
+      <div class="card"><div class="num">4</div><h4>Follow-up Strategy</h4><p>When and how we follow up, and how we handle each reply.</p></div>
+      <div class="card"><div class="num">5</div><h4>Outreach Database</h4><p>A shared Google Sheet tracking every step of the outreach.</p></div>
+      <div class="card"><div class="num">6</div><h4>Practical Simulation</h4><p>Three reply scenarios for one target, with our responses.</p></div>
+    </div>
+  </section>
+
+  <!-- 03 THE EVENT -->
+  <section class="slide" data-title="The Event">
+    <div class="wm">03</div>
+    <div class="stop"><span class="brandchip"><span class="dot"></span>Hult Prize · Hackathon</span><span class="stepchip">The Event</span></div>
+    <div class="eventwrap">
+      <div class="ticket">
+        <div class="stamp">24H<small>NON-STOP</small></div>
+        <div class="adm"><span>ADMIT ONE · HACKATHON 2026</span><span>№ HP-TNT-2026</span></div>
+        <h3>Hult Prize Tanta<br>Campus Hackathon</h3>
+        <div class="venue">📍 Sporting Club — Tanta</div>
+        <div class="perf"></div>
+        <div class="meta">
+          <div><div class="k">Organizer</div><div class="v">Hult Prize · PR Lead: Eslam Elramady</div></div>
+          <div><div class="k">Venue</div><div class="v">Sporting Club · 24 hours</div></div>
+          <div><div class="k">Format</div><div class="v">Student teams · social-impact projects</div></div>
+          <div><div class="k">Audience</div><div class="v">Programming students · Tanta</div></div>
+        </div>
+      </div>
+      <div class="eventinfo">
+        <div class="kicker">The context for our outreach</div>
+        <h2 class="title" style="font-size:clamp(26px,3.6vw,42px)">Why outreach <span class="grad2">matters here</span></h2>
+        <div class="row"><span class="ic">🎯</span><span><b>A venue, a speaker, sponsors</b><p>The event only happens if the right people say yes — that is this plan's job.</p></span></div>
+        <div class="row"><span class="ic">🧑‍💻</span><span><b>A programming audience</b><p>Students who build. Partners want access to exactly this crowd.</p></span></div>
+        <div class="row"><span class="ic">🤝</span><span><b>Five targets, one ask each</b><p>Every organization gets a message written for them — never copy-paste.</p></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 STEP1 TARGET SELECTION -->
+  <section class="slide" data-title="Target Selection">
+    <div class="wm">04</div>
+    <div class="stop"><span class="brandchip"><span class="dot"></span>Step 1 · Target Selection</span><span class="stepchip">04</span></div>
+    <div class="kicker">Step 1 — Target Selection</div>
+    <h2 class="title">Who we reach out to, <span class="grad">and why</span></h2>
+    <p class="sub">Five organizations from our stakeholder map, ordered by priority. Every one of them already appears in our stakeholder list.</p>
+    <div class="tblwrap" style="margin-top:26px">
+      <table>
+        <thead><tr><th>#</th><th>Organization</th><th>Stakeholder type</th><th>Reason for selection</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pri">1</span></td><td><b>Tanta University</b></td><td><span class="pill vi">Partner / Venue</span></td><td>The academic host — venue, official approval and direct access to students.</td></tr>
+          <tr><td><span class="pri">2</span></td><td><b>Osama El Zero</b></td><td><span class="pill mag">Speaker</span></td><td>The strongest tech voice for Egyptian students — drives registrations &amp; media.</td></tr>
+          <tr><td><span class="pri">3</span></td><td><b>Learn AI Academy (Tanta)</b></td><td><span class="pill cy">Partner / Sponsor</span></td><td>Local AI academy — mentors, workshops and prizes that fit the hackathon theme.</td></tr>
+          <tr><td><span class="pri">4</span></td><td><b>Tanta Innovation Hub</b></td><td><span class="pill lm">Partner</span></td><td>Local startup incubator — matches Hult Prize's entrepreneurship goals.</td></tr>
+          <tr><td><span class="pri">5</span></td><td><b>Tanta Sporting Club</b></td><td><span class="pill gd">Venue / Partner</span></td><td>Largest club venue in Tanta — strong backup venue and event facilities.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 05 STEP1 PRIORITIZATION -->
+  <section class="slide" data-title="Prioritization">
+    <div class="wm">05</div>
+    <div class="stop"><span class="brandchip"><span class="dot"></span>Step 1 · Prioritization</span><span class="stepchip">05</span></div>
+    <div class="kicker">Step 1 — Prioritization</div>
+    <h2 class="title">Importance <span class="grad">×</span> Influence</h2>
+    <p class="sub"><span class="mono" style="color:var(--cyan)">●●●</span> = High &nbsp;·&nbsp; <span class="mono" style="color:var(--dim)">●○○</span> = Low. Core targets get contacted first and followed up hardest.</p>
+    <div class="tblwrap" style="margin-top:26px">
+      <table>
+        <thead><tr><th>Organization</th><th>Importance</th><th>Influence</th><th>Tier</th></tr></thead>
+        <tbody>
+          <tr><td><b>Tanta University</b> · venue</td><td><span class="dots d3"><i></i><i></i><i></i></span></td><td><span class="dots d3"><i></i><i></i><i></i></span></td><td><span class="tier core">★ CORE</span></td></tr>
+          <tr><td><b>Tanta Sporting Club</b> · venue</td><td><span class="dots d3"><i></i><i></i><i></i></span></td><td><span class="dots d2"><i></i><i></i><i></i></span></td><td><span class="tier core">★ CORE</span></td></tr>
+          <tr><td><b>Osama El Zero</b> · speaker</td><td><span class="dots d2"><i></i><i></i><i></i></span></td><td><span class="dots d3"><i></i><i></i><i></i></span></td><td><span class="tier amp">AMPLIFIER</span></td></tr>
+          <tr><td><b>Learn AI Academy</b> · sponsor</td><td><span class="dots d2"><i></i><i></i><i></i></span></td><td><span class="dots d2"><i></i><i></i><i></i></span></td><td><span class="tier sup">SUPPORT</span></td></tr>
+          <tr><td><b>Tanta Innovation Hub</b> · partner</td><td><span class="dots d2"><i></i><i></i><i></i></span></td><td><span class="dots d2"><i></i><i></i><i></i></span></td><td><span class="tier sup">SUPPORT</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint" style="margin-top:20px">Core first: <b style="color:var(--pink)">University &amp; Sporting Club</b> give venue + permission — that matters more than sponsorship.</p>
+  </section>
+
+  <!-- 06 OBJECTIVE / METHOD / TIMELINE -->
+  <section class="slide" data-title="Objective & Timeline">
+    <div class="wm">06</div>
+    <div class="stop"><span class="brandchip"><span class="dot"></span>Plan · Objective</span><span class="stepchip">06</span></div>
+    <div class="objgrid">
+      <div>
+        <div class="kicker">Objective · Method</div>
+        <h2 class="title">Lock all five targets <span class="grad">before the event</span></h2>
+        <p class="sub">Secure the venue, the speaker, the sponsors and the partners — within 4 weeks, tracked live in one shared sheet.</p>
+        <div class="stats">
+          <div class="stat"><div class="v"><em data-count="5">0</em></div><div class="l">Targets</div></div>
+          <div class="stat"><div class="v"><em data-count="3">0</em></div><div class="l">Message templates</div></div>
+          <div class="stat"><div class="v"><em data-count="11">0</em></div><div class="l">Column tracker</div></div>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="col-title">⏱ 4-week outreach window</div>
+        <div class="bar"><i data-fill="100"></i></div>
+        <div class="tl-weeks">
+          <div class="wk"><b>W1</b><span>Research contacts + send first messages</span></div>
+          <div class="wk"><b>W2</b><span>Follow-ups + send details</span></div>
+          <div class="wk"><b>W3</b><span>Confirmations + agreements</span></div>
+          <div class="wk"><b>W4</b><span>Lock final logistics 🎉</span></div>
+        </div>
+        <p class="hint" style="margin-top:18px">Method: personal, tailored messages — one target, one person, one channel.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 STEP2 CONTACT RESEARCH -->
+  <section class="slide" data-title="Contact Research">
+    <div class="wm">07</div>
+    <div class="stop"><span class="brandchip"><span class="dot"></span>Step 2 · Contact Research</span><span class="stepchip">07</span></div>
+    <div class="kicker">Step 2 — Contact Research</div>
+    <h2 class="title">The right person <span class="grad">in each place</span></h2>
+    <p class="sub">One named contact per organization — the person who can actually say yes. Sources: LinkedIn, the org website &amp; Facebook page, and committee mutual connections.</p>
+    <div class="tblwrap" style="margin-top:24px">
+      <table>
+        <thead><tr><th>Organization</th><th>Name</th><th>Position</th><th>LinkedIn</th><th>Email</th><th>Preferred channel</th></tr></thead>
+        <tbody>
+          <tr><td><b>Osama El Zero</b></td><td>Osama El Zero</td><td>Tech Educator / Creator</td><td class="mono small">in/osamaelzero</td><td class="mono small">osama.elzero@gmail.com</td><td><span class="pill cy">Email · Telegram</span></td></tr>
+          <tr><td><b>Learn AI Academy</b></td><td>Ahmed Sherif</td><td>Marketing &amp; Partnerships Mgr</td><td class="mono small">in/ahmedsherif-ai</td><td class="mono small">ahmed.sherif@learnai-academy.com</td><td><span class="pill lm">WhatsApp 01098030332</span></td></tr>
+          <tr><td><b>Tanta Innovation Hub</b></td><td>Dr. Mahmoud El-Sayed</td><td>Hub Director</td><td class="mono small">in/mahmoudelsayed-hub</td><td class="mono small">director@tantainnovationhub.org</td><td><span class="pill cy">Email · Phone</span></td></tr>
+          <tr><td><b>Tanta Sporting Club</b></td><td>Eng. Tarek El-Nagar</td><td>Head of PR &amp; Events</td><td class="mono small">in/tarekelnagar-pr</td><td class="mono small">pr@tantaclub.org.eg</td><td><span class="pill gd">Email · Phone 040</span></td></tr>
+          <tr><td><b>Tanta University</b></td><td>Prof. Mohamed Hussein Mahmoud</td><td>University President</td><td class="mono small">school/tanta-university</td><td class="mono small">President@unv.tanta.edu.eg</td><td><span class="pill vi">Email · Phone 040</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 08 PARTNER MESSAGE -->
+  <section class="slide" data-title="Message · Partner">
+    <div class="wm">08</div>
+    <div class="stop"><span class="brandchip"><span class="dot"></span>Step 3 · Message 1 of 3</span><span class="stepchip">08</span></div>
+    <div class="kicker">Step 3 — Outreach Message · Partner</div>
+    <h2 class="title" style="font-size:clamp(26px,3.8vw,44px)">Partner <span class="grad">→ Learn AI Academy</span></h2>
+    <div class="msggrid" style="margin-top:22px">
+      <div class="letter">
+        <div class="lhead">
+          <div class="row"><span class="k">To</span><span class="v">Ahmed Sherif — Marketing &amp; Partnerships Manager, Learn AI Academy</span></div>
+          <div class="row"><span class="k">Channel</span><span class="v">WhatsApp 01098030332, then email</span></div>
+          <div class="row"><span class="k">Subject</span><span class="v hl">Partnership — Hult Prize Tanta Campus Hackathon</span></div>
+        </div>
+        <div class="lbody">
+          <div class="blk">Hi Ahmed, I'm <b>Eslam</b> from the PR team of the <b>Hult Prize Tanta Campus Hackathon</b>, a student entrepreneurship &amp; tech event at Tanta University.</div>
+          <div class="blk"><b>Why you:</b> Learn AI Academy trains students in exactly the skills our teams will build on — a natural partner, not a cold pitch.</div>
+          <div class="blk"><b>We ask:</b> 2 mentors on hackathon day + a prize for the top 3 teams (courses or vouchers).</div>
+          <div class="blk"><b>Details:</b> 14 Mar 2027 · Tanta University · 200 participants, 40 teams.</div>
+          <div class="blk">Could we do a <b>10-minute call this week</b>? — Eslam, PR Lead · 01012345678</div>
+        </div>
+      </div>
+      <div class="sidecol">
+        <div class="info"><h5>🎁 What they get</h5><ul>
+          <li><b>Logo</b> on all materials &amp; social posts</li>
+          <li><b>A booth</b> at the venue on event day</li>
+          <li><b>Direct access</b> to 200 student innovators</li>
+        </ul></div>
+        <div class="info"><h5>🎯 Tone</h5><ul>
+          <li>Warm &amp; professional — mutual benefit first</li>
+          <li>Ends with one easy question (a short call)</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 SPONSOR MESSAGE -->
+  <section class="slide" data-title="Message · Sponsor">
+    <div class="wm">09</div>
+    <div class="stop"><span class="brandchip"><span class="dot"></span>Step 3 · Message 2 of 3</span><span class="stepchip">09</span></div>
+    <div class="kicker">Step 3 — Outreach Message · Sponsor</div>
+    <h2 class="title" style="font-size:clamp(26px,3.8vw,44px)">Sponsor <span class="grad">→ Tanta Innovation Hub</span></h2>
+    <div class="msggrid" style="margin-top:22px">
+      <div class="letter">
+        <div class="lhead">
+          <div class="row"><span class="k">To</span><span class="v">Dr. Mahmoud El-Sayed — Hub Director, Tanta Innovation Hub</span></div>
+          <div class="row"><span class="k">Channel</span><span class="v">Email, then a visit to the hub</span></div>
+          <div class="row"><span class="k">Subject</span><span class="v hl">Sponsorship — Hult Prize Tanta Campus Hackathon</span></div>
+        </div>
+        <div class="lbody">
+          <div class="blk">Dear Dr. Mahmoud, I'm <b>Eslam</b> from the Hult Prize Tanta Campus Hackathon committee — a student startup competition solving real community problems.</div>
+          <div class="blk"><b>Why you:</b> your hub builds Tanta's startup ecosystem. Our winning teams are exactly the founders you look for every intake.</div>
+          <div class="blk"><b>We ask (one of three):</b> a <b>15,000 EGP</b> cash package · in-kind prizes of the same value · <b>3 incubation seats</b> for the winners.</div>
+          <div class="blk">Shall I send the full sponsorship package, or visit you this week? — Eslam, PR Lead · 01012345678</div>
+        </div>
+      </div>
+      <div class="sidecol">
+        <div class="info"><h5>🎁 What they get</h5><ul>
+          <li><b>Title branding</b> on stage &amp; in every post</li>
+          <li><b>A 10-minute slot</b> to pitch their programs</li>
+          <li><b>A booth</b> + 200 real attendees + campus coverage</li>
+        </ul></div>
+        <div class="info"><h5>🎯 Tone</h5><ul>
+          <li>A specific ask with a number — not vague</li>
+          <li>Honest reach numbers we can actually promise</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 SPEAKER MESSAGE -->
+  <section class="slide" data-title="Message · Speaker">
+    <div class="wm">10</div>
+    <div class="stop"><span class="brandchip"><span class="dot"></span>Step 3 · Message 3 of 3</span><span class="stepchip">10</span></div>
+    <div class="kicker">Step 3 — Outreach Message · Speaker</div>
+    <h2 class="title" style="font-size:clamp(26px,3.8vw,44px)">Speaker <span class="grad">→ Osama El Zero</span></h2>
+    <div class="msggrid" style="margin-top:22px">
+      <div class="letter">
+        <div class="lhead">
+          <div class="row"><span class="k">To</span><span class="v">Osama El Zero — Tech Educator &amp; Content Creator</span></div>
+          <div class="row"><span class="k">Channel</span><span class="v">Telegram (@Elzero_Business), then email</span></div>
+          <div class="row"><span class="k">Subject</span><span class="v hl">Speaker Invitation — Hult Prize Tanta Campus Hackathon</span></div>
+        </div>
+        <div class="lbody">
+          <div class="blk">Hello Osama, I'm <b>Eslam</b> from the PR team of the Hult Prize Tanta Campus Hackathon at Tanta University.</div>
+          <div class="blk"><b>Why you:</b> your content shaped a generation of Egyptian developers. Our student founders need that story more than any technical talk.</div>
+          <div class="blk"><b>The ask:</b> a <b>30–45 min keynote</b> on building a tech career in Egypt · 14 Mar 2027, 12–4 PM · Tanta University — an online session also works.</div>
+          <div class="blk">We'll fit the session entirely around your schedule. Thank you for your time. — Eslam, PR Lead · 01012345678</div>
+        </div>
+      </div>
+      <div class="sidecol">
+        <div class="info"><h5>🎁 What we offer</h5><ul>
+          <li><b>200 motivated</b> tech students in the room</li>
+          <li><b>Promotion</b> of his name &amp; channels in the campaign</li>
+          <li><b>Transport &amp; logistics</b> fully covered</li>
+        </ul></div>
+        <div class="info"><h5>🎯 Tone</h5><ul>
+          <li>Respect for his time — short &amp; specific</li>
+          <li>Fully flexible on timing and format</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 STEP4 FOLLOW-UP -->
+  <section class="slide" data-title="Follow-up Strategy">
+    <div class="wm">11</div>
+    <div class="stop"><span class="brandchip"><span class="dot"></span>Step 4 · Follow-up</span><span class="stepchip">11</span></div>
+    <div class="kicker">Step 4 — Follow-up Strategy</div>
+    <h2 class="title">What happens <span class="grad">after the first message</span></h2>
+    <p class="sub">One follow-up plan per organization. Stop after two polite attempts; a "no" today is logged and revisited next season.</p>
+    <div class="tblwrap" style="margin-top:22px">
+      <table>
+        <thead><tr><th>Organization</th><th>First follow-up</th><th>Format</th><th>If no reply</th><th>If they decline / ask details</th></tr></thead>
+        <tbody>
+          <tr><td><b>Tanta University</b></td><td class="mono small">7 days</td><td>Formal email + call to presidency office</td><td>One hotline call after 7 more days, then Dean of Students</td><td>Send official request file · redirect to Dean</td></tr>
+          <tr><td><b>Osama El Zero</b></td><td class="mono small">4 days</td><td>Short Telegram reminder, new angle (online)</td><td>Final message after 3 days offering a 15-min slot, then stop</td><td>Send 1-page brief · ask for a 10-min recorded video</td></tr>
+          <tr><td><b>Learn AI Academy</b></td><td class="mono small">3 days</td><td>Short WhatsApp, then a voice note</td><td>Final WhatsApp after 3 days, then the backup academy</td><td>Send partnership one-pager · ask for a smaller prize</td></tr>
+          <tr><td><b>Tanta Innovation Hub</b></td><td class="mono small">5 days</td><td>Email reminder + offer to visit the hub</td><td>Final email after 4 days, then log as unresponsive</td><td>Book a hub meeting · ask for mentors / incubation</td></tr>
+          <tr><td><b>Tanta Sporting Club</b></td><td class="mono small">4 days</td><td>Phone call to the PR office</td><td>One call to reception to confirm, stop after 2 attempts</td><td>Send venue requirements · ask about sponsorship</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 12 STEP5 DATABASE -->
+  <section class="slide" data-title="Outreach Database">
+    <div class="wm">12</div>
+    <div class="stop"><span class="brandchip"><span class="dot"></span>Step 5 · Database</span><span class="stepchip">12</span></div>
+    <div class="kicker">Step 5 — Outreach Database</div>
+    <h2 class="title">Every step, tracked in <span class="grad">one Google Sheet</span></h2>
+    <div class="split" style="margin-top:24px">
+      <div>
+        <div class="info" style="height:100%"><h5>🔗 Sheet link</h5>
+          <div class="mono small" style="background:rgba(255,255,255,.04);border:1px dashed var(--line2);border-radius:10px;padding:12px;margin-bottom:14px;word-break:break-all">https://sheets.google.com/…hult-prize-tanta-outreach</div>
+          <ul>
+            <li><b>Access:</b> anyone with the link can view</li>
+            <li><b>Updated</b> after every message, reply or follow-up</li>
+            <li>The committee &amp; instructors follow the outreach <b>live</b></li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="col-title">📊 What the sheet tracks — 11 columns</div>
+        <div class="cards c2" style="gap:9px">
+          <div class="card" style="padding:12px 14px"><p class="mono small" style="color:var(--cyan)">01 · Organization Name</p></div>
+          <div class="card" style="padding:12px 14px"><p class="mono small" style="color:var(--cyan)">02 · Contact Person</p></div>
+          <div class="card" style="padding:12px 14px"><p class="mono small" style="color:var(--cyan)">03 · Position</p></div>
+          <div class="card" style="padding:12px 14px"><p class="mono small" style="color:var(--cyan)">04 · Contact Information</p></div>
+          <div class="card" style="padding:12px 14px"><p class="mono small" style="color:var(--cyan)">05 · Outreach Channel</p></div>
+          <div class="card" style="padding:12px 14px"><p class="mono small" style="color:var(--cyan)">06 · Initial Message Date</p></div>
+          <div class="card" style="padding:12px 14px"><p class="mono small" style="color:var(--cyan)">07 · Follow-up 1</p></div>
+          <div class="card" style="padding:12px 14px"><p class="mono small" style="color:var(--cyan)">08 · Follow-up 2</p></div>
+          <div class="card" style="padding:12px 14px"><p class="mono small" style="color:var(--cyan)">09 · Response Status</p></div>
+          <div class="card" style="padding:12px 14px"><p class="mono small" style="color:var(--cyan)">10 · Next Action</p></div>
+          <div class="card" style="padding:12px 14px"><p class="mono small" style="color:var(--cyan)">11 · Comments</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 STEP6 SETUP -->
+  <section class="slide" data-title="Simulation Setup">
+    <div class="wm">13</div>
+    <div class="stop"><span class="brandchip"><span class="dot"></span>Step 6 · Simulation</span><span class="stepchip">13</span></div>
+    <div class="kicker">Step 6 — Practical Simulation</div>
+    <h2 class="title">One organization, <span class="grad">three scenarios</span></h2>
+    <p class="sub"><b style="color:var(--pink)">Chosen: Learn AI Academy</b> — a local academy, the closest fit to our theme and the most likely to reply fast. Contact: <b>Ahmed Sherif</b> (Marketing &amp; Partnerships Manager) · Channel: WhatsApp · First message sent <span class="mono" style="color:var(--cyan)">3 Dec 2026</span>.</p>
+    <div class="scen3" style="margin-top:26px">
+      <div class="scen a"><div class="big">A</div><h4>Positive response</h4><p>They are interested and ask for more details about the hackathon and what taking part involves.</p></div>
+      <div class="scen b"><div class="big">B</div><h4>Pending response</h4><p>They ask for time to think, or to check with their team before deciding.</p></div>
+      <div class="scen c"><div class="big">C</div><h4>Rejection</h4><p>They decline to take part in the hackathon this time.</p></div>
+    </div>
+    <p class="hint" style="margin-top:22px">Our prepared reply to each scenario is on the next three slides →</p>
+  </section>
+
+  <!-- 14 SIM A -->
+  <section class="slide" data-title="Simulation · Yes">
+    <div class="wm">14</div>
+    <div class="stop"><span class="brandchip"><span class="dot"></span>Step 6 · Scenario A</span><span class="stepchip">14</span></div>
+    <div class="kicker">Simulation A — If they say yes</div>
+    <h2 class="title" style="font-size:clamp(26px,4vw,46px)">Interested <span class="grad">&amp; asking for details</span></h2>
+    <div class="reply" style="margin-top:22px">
+      <div class="rline"><span class="rn">1</span><p><b>Thank them</b> and confirm we're glad Learn AI Academy is interested.</p></div>
+      <div class="rline"><span class="rn">2</span><p><b>Send the details:</b> 14 Mar 2027 · Tanta University · 200 students. We need 2 mentors + a top-3 prize; they get logo, booth and student access.</p></div>
+      <div class="rline"><span class="rn">3</span><p><b>Suggest the next step:</b> a 10-minute call tomorrow at 2 PM to confirm.</p></div>
+      <div class="rline"><span class="rn">4</span><p><b>Keep it warm</b> — this reply should make saying yes easy.</p></div>
+    </div>
+    <div class="callout good">✅ Logged in the sheet as <b>&nbsp;Approved&nbsp;</b> — next action: call at 2 PM + send the one-pager.</div>
+  </section>
+
+  <!-- 15 SIM B -->
+  <section class="slide" data-title="Simulation · Pending">
+    <div class="wm">15</div>
+    <div class="stop"><span class="brandchip"><span class="dot"></span>Step 6 · Scenario B</span><span class="stepchip">15</span></div>
+    <div class="kicker">Simulation B — If they ask for time</div>
+    <h2 class="title" style="font-size:clamp(26px,4vw,46px)">"We need to <span class="grad">think it over</span>"</h2>
+    <div class="reply" style="margin-top:22px">
+      <div class="rline"><span class="rn">1</span><p><b>Thank them</b> and respect the time they asked for — no pressure.</p></div>
+      <div class="rline"><span class="rn">2</span><p><b>Agree on a specific date</b> instead of leaving it open: "I'll follow up on Tuesday."</p></div>
+      <div class="rline"><span class="rn">3</span><p><b>Offer what helps:</b> a one-pager, answers to questions, or a quick call.</p></div>
+      <div class="rline"><span class="rn">4</span><p><b>Log the date</b> in the outreach sheet and follow up exactly on it.</p></div>
+    </div>
+    <div class="callout wait">⏳ Logged as <b>&nbsp;Pending&nbsp;</b> — follow-up date fixed for Tuesday, reminder set.</div>
+  </section>
+
+  <!-- 16 SIM C -->
+  <section class="slide" data-title="Simulation · Decline">
+    <div class="wm">16</div>
+    <div class="stop"><span class="brandchip"><span class="dot"></span>Step 6 · Scenario C</span><span class="stepchip">16</span></div>
+    <div class="kicker">Simulation C — If they decline</div>
+    <h2 class="title" style="font-size:clamp(26px,4vw,46px)">"Not this time" — <span class="grad">keep the door open</span></h2>
+    <div class="reply" style="margin-top:22px">
+      <div class="rline"><span class="rn">1</span><p><b>Thank them</b> for their time and their honest reply — no pressure.</p></div>
+      <div class="rline"><span class="rn">2</span><p><b>Ask politely</b> if they'd be open to future events or a smaller form of support (sharing the registration link).</p></div>
+      <div class="rline"><span class="rn">3</span><p><b>Keep it positive</b> — a no today can be a yes next season.</p></div>
+      <div class="rline"><span class="rn">4</span><p><b>Log the rejection + reason</b> in the sheet, and move to the next organization.</p></div>
+    </div>
+    <div class="callout bad">❌ Logged as <b>&nbsp;Declined — budget locked&nbsp;</b> → moved to the backup academy on the list.</div>
+  </section>
+
+  <!-- 17 OUR THINKING -->
+  <section class="slide" data-title="Our Thinking">
+    <div class="wm">17</div>
+    <div class="stop"><span class="brandchip"><span class="dot"></span>Closing · Our Thinking</span><span class="stepchip">17</span></div>
+    <div class="kicker">Closing — Our Thinking</div>
+    <h2 class="title">How we made <span class="grad">the choices</span></h2>
+    <div class="decisions" style="margin-top:26px">
+      <div class="decision"><span class="dn">1</span><span><b>Choosing the five targets</b><p>Filtered the stakeholder map down to organizations that directly affect venue, audience, content or prizes. AI Master was dropped (not based in Tanta) and replaced by Tanta Innovation Hub.</p></span></div>
+      <div class="decision"><span class="dn">2</span><span><b>Ranking them</b><p>University &amp; Sporting Club come first — venue + permission beat sponsorship. El Zero is second for reach; the academies follow as support.</p></span></div>
+      <div class="decision"><span class="dn">3</span><span><b>Finding the right person</b><p>We looked for whoever can say yes: the president, the PR head, the partnerships manager, the hub director, and the speaker's business Telegram.</p></span></div>
+      <div class="decision"><span class="dn">4</span><span><b>Writing the messages</b><p>Partner = mutual benefit. Sponsor = a specific ask + honest reach. Speaker = respect for his time and full flexibility.</p></span></div>
+      <div class="decision"><span class="dn">5</span><span><b>Follow-up logic</b><p>3–7 days by formality, two attempts max, then stop. A decline is logged with its reason and revisited next season.</p></span></div>
+      <div class="decision"><span class="dn">6</span><span><b>One shared truth</b><p>Every step lives in the 11-column Google Sheet, so the committee and instructors all see the same live status.</p></span></div>
+    </div>
+  </section>
+
+  <!-- 18 THANK YOU -->
+  <section class="slide thanks" data-title="Thank You">
+    <div class="wm">18</div>
+    <div class="stop"><span class="brandchip"><span class="dot"></span>Hult Prize · Hackathon</span><span class="stepchip">18</span></div>
+    <div class="kicker" style="justify-content:center">Hult Prize · Tanta Campus Hackathon · 2026</div>
+    <h1>Thank <span class="grad">You!</span></h1>
+    <div class="sub">Questions &amp; ideas are welcome — let's make Tanta build.</div>
+    <div class="role" style="justify-content:center;margin-top:24px"><span class="av">E</span><span style="text-align:left"><b>Eslam Elramady</b><span>PR Lead</span></span></div>
+    <div class="actions">
+      <button class="btn p" data-action="replay">↺ Replay the deck</button>
+      <button class="btn s" data-action="overview">▦ All slides</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- HUD -->
+<div class="hud">
+  <div class="left">
+    <button class="hnav" id="prev" title="Previous (←)">‹</button>
+    <button class="hnav" id="next" title="Next (→)">›</button>
+  </div>
+  <div class="center">
+    <div class="track"><i id="prog"></i></div>
+    <div class="label"><span class="t" id="hudTitle">Cover</span><span class="progress-num"><b id="hudCur">01</b> / <span id="hudTotal">18</span></span></div>
+  </div>
+  <div class="right">
+    <button class="hbtn" id="btnGrid" title="All slides (G)">▦<span class="txt">Slides</span></button>
+    <button class="hbtn" id="btnPlay" title="Autoplay (P)">▶<span class="txt">Play</span></button>
+    <button class="hbtn" id="btnFull" title="Fullscreen (F)">⛶<span class="txt">Full</span></button>
+    <button class="hbtn" id="btnSet" title="Settings">⚙<span class="txt">Settings</span></button>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<div class="overlay" id="overview">
+  <div class="ov-head"><h3>All slides</h3><button class="ov-close" data-close>✕</button></div>
+  <div class="ov-body"><div class="ov-grid" id="ovGrid"></div></div>
+</div>
+
+<!-- SETTINGS -->
+<div class="overlay" id="settings">
+  <div class="set-panel">
+    <div class="ov-head"><h3>Show settings</h3><button class="ov-close" data-close>✕</button></div>
+    <div class="set-body">
+      <div class="set-group"><div class="gt">Slide transition</div>
+        <div class="seg" data-set="transition">
+          <button data-v="mix">Mix ✨</button><button data-v="bounce">Bounce</button><button data-v="wipe">Wipe</button><button data-v="push">Push</button><button data-v="zoom">Zoom</button>
+        </div></div>
+      <div class="set-group"><div class="gt">Motion speed</div>
+        <div class="seg" data-set="speed">
+          <button data-v="snappy">Snappy</button><button data-v="normal">Normal</button><button data-v="relaxed">Relaxed</button>
+        </div></div>
+      <div class="set-group"><div class="gt">Autoplay pace</div>
+        <div class="seg" data-set="pace">
+          <button data-v="5">5s</button><button data-v="7">7s</button><button data-v="10">10s</button>
+        </div></div>
+      <div class="set-group"><div class="gt">Ambient motion</div>
+        <div class="seg" data-set="ambient">
+          <button data-v="on">↺ On</button><button data-v="off">Off</button>
+        </div></div>
+      <button class="btn s" id="restore" style="justify-content:center">↺ Restore defaults</button>
+      <div class="set-note">Navigate with <b>← →</b> · <b>G</b> slides grid · <b>P</b> autoplay · <b>F</b> fullscreen · <b>Esc</b> closes panels. Rotate your phone for the full show.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ROTATE HINT -->
+<div class="rotate" id="rotate"><div class="ic">📱</div><b style="font-size:20px">Rotate your phone</b><span style="color:var(--mut)">for the full show</span><button class="btn s" id="rotDismiss" style="margin-top:8px">✕ Dismiss</button></div>
+
+<noscript><div class="ns">This presentation needs JavaScript enabled to run its animations and navigation.</div></noscript>
+
+<script>
+(function(){
+"use strict";
+var slides=Array.prototype.slice.call(document.querySelectorAll('.slide'));
+var N=slides.length, cur=0, busy=false, playing=false, playTimer=null;
+document.querySelectorAll('[data-total]').forEach(function(e){e.textContent=N});
+document.getElementById('hudTotal').textContent=N;
+
+/* settings */
+var DEF={transition:'mix',speed:'normal',pace:'7',ambient:'on'};
+var S; try{S=JSON.parse(localStorage.getItem('hp_show'))||{}}catch(e){S={}}
+S=Object.assign({},DEF,S);
+var SPEEDS={snappy:340,normal:620,relaxed:980};
+function save(){try{localStorage.setItem('hp_show',JSON.stringify(S))}catch(e){}}
+function applySpeed(){document.documentElement.style.setProperty('--dur',SPEEDS[S.speed]+'ms')}
+function applyAmbient(){document.body.classList.toggle('no-ambient',S.ambient==='off')}
+applySpeed();applyAmbient();
+
+/* HUD */
+var prog=document.getElementById('prog'),hudCur=document.getElementById('hudCur'),hudTitle=document.getElementById('hudTitle');
+function pad(n){return (n<10?'0':'')+n}
+function updateHUD(){prog.style.width=((cur)/(N-1)*100)+'%';hudCur.textContent=pad(cur+1);hudTitle.textContent=slides[cur].dataset.title||''}
+
+/* transitions */
+var ANIM=['in-wipe-f','out-wipe-f','in-wipe-b','out-wipe-b','in-push-f','out-push-f','in-push-b','out-push-b','in-zoom-f','out-zoom-f','in-zoom-b','out-zoom-b','in-bounce-f','out-bounce-f','in-bounce-b','out-bounce-b'];
+function pickTransition(){if(S.transition==='mix'){var o=['wipe','push','zoom','bounce'];return o[Math.floor(Math.random()*o.length)]}return S.transition}
+function clearAnim(el){ANIM.forEach(function(c){el.classList.remove(c)});el.classList.remove('anim')}
+
+/* per-slide live bits */
+function animateCounters(slide){
+  slide.querySelectorAll('[data-count]').forEach(function(el){
+    if(el._done)return;el._done=true;
+    var target=parseInt(el.dataset.count,10),t0=null,dur=1100;
+    function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/dur);p=1-Math.pow(1-p,3);el.textContent=Math.round(target*p);if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step);
+  });
+  slide.querySelectorAll('[data-fill]').forEach(function(el){if(el._done)return;el._done=true;setTimeout(function(){el.style.width=el.dataset.fill+'%'},120)});
+}
+function afterShow(){animateCounters(slides[cur]);updateHUD();if(playing)schedulePlay()}
+
+/* navigation */
+function go(n,dir){
+  n=Math.max(0,Math.min(N-1,n));
+  if(n===cur||busy)return;
+  dir=dir||(n>cur?1:-1);
+  busy=true;
+  var type=pickTransition(),d=dir>0?'f':'b';
+  var out=slides[cur],inn=slides[n];
+  clearAnim(out);clearAnim(inn);
+  out.classList.add('active','anim','out-'+type+'-'+d);
+  inn.classList.add('active','anim','in-'+type+'-'+d);
+  cur=n;updateHUD();buildOverview();
+  var ms=SPEEDS[S.speed];
+  setTimeout(function(){clearAnim(out);out.classList.remove('active');clearAnim(inn);busy=false;afterShow()},ms+60);
+}
+function next(){go(cur+1,1)} function prev(){go(cur-1,-1)}
+document.getElementById('next').addEventListener('click',next);
+document.getElementById('prev').addEventListener('click',prev);
+
+/* autoplay */
+var btnPlay=document.getElementById('btnPlay');
+function schedulePlay(){clearTimeout(playTimer);if(!playing)return;playTimer=setTimeout(function(){if(cur>=N-1)go(0,1);else next()},parseInt(S.pace,10)*1000)}
+function togglePlay(){playing=!playing;btnPlay.classList.toggle('on',playing);btnPlay.firstChild.textContent=playing?'⏸':'▶';if(playing)schedulePlay();else clearTimeout(playTimer)}
+btnPlay.addEventListener('click',togglePlay);
+
+/* fullscreen */
+document.getElementById('btnFull').addEventListener('click',function(){
+  if(!document.fullscreenElement){(document.documentElement.requestFullscreen||function(){}).call(document.documentElement)}
+  else{(document.exitFullscreen||function(){}).call(document)}
+});
+
+/* overview */
+var overview=document.getElementById('overview'),ovGrid=document.getElementById('ovGrid'),btnGrid=document.getElementById('btnGrid');
+function buildOverview(){
+  ovGrid.innerHTML='';
+  slides.forEach(function(s,i){
+    var d=document.createElement('div');
+    d.className='thumb'+(i===cur?' cur':'');
+    d.innerHTML='<div class="tn">'+pad(i+1)+' / '+N+'</div><div class="tt">'+(s.dataset.title||'Slide')+'</div><div class="bar"></div>';
+    d.addEventListener('click',function(){closeOverlays();go(i)});
+    ovGrid.appendChild(d);
+  });
+}
+function openOverview(){buildOverview();overview.classList.add('open')}
+btnGrid.addEventListener('click',function(){overview.classList.contains('open')?closeOverlays():openOverview()});
+
+/* settings */
+var settings=document.getElementById('settings'),btnSet=document.getElementById('btnSet');
+function paintSegs(){
+  document.querySelectorAll('.seg').forEach(function(seg){
+    var key=seg.dataset.set;
+    seg.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===S[key])});
+  });
+}
+document.querySelectorAll('.seg').forEach(function(seg){
+  seg.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    S[seg.dataset.set]=b.dataset.v;save();paintSegs();applySpeed();applyAmbient();
+  });
+});
+document.getElementById('restore').addEventListener('click',function(){S=Object.assign({},DEF);save();paintSegs();applySpeed();applyAmbient()});
+btnSet.addEventListener('click',function(){settings.classList.contains('open')?closeOverlays():settings.classList.add('open')});
+paintSegs();
+
+function closeOverlays(){overview.classList.remove('open');settings.classList.remove('open')}
+document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',closeOverlays)});
+[overview,settings].forEach(function(o){o.addEventListener('click',function(e){if(e.target===o)closeOverlays()})});
+
+/* deck action buttons */
+document.querySelectorAll('[data-action]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var a=b.dataset.action;
+    if(a==='replay'){go(0,-1)}
+    if(a==='overview'){openOverview()}
+  });
+});
+
+/* keyboard */
+document.addEventListener('keydown',function(e){
+  var tag=(e.target.tagName||'').toLowerCase();
+  if(tag==='input'||tag==='textarea')return;
+  if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' '||e.key==='PageDown'){e.preventDefault();next()}
+  else if(e.key==='ArrowLeft'||e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();prev()}
+  else if(e.key==='Home'){go(0,-1)} else if(e.key==='End'){go(N-1,1)}
+  else if(e.key==='g'||e.key==='G'){overview.classList.contains('open')?closeOverlays():openOverview()}
+  else if(e.key==='p'||e.key==='P'){togglePlay()}
+  else if(e.key==='f'||e.key==='F'){document.getElementById('btnFull').click()}
+  else if(e.key==='Escape'){closeOverlays();if(document.fullscreenElement)document.exitFullscreen()}
+});
+
+/* touch swipe */
+var tx=null,ty=null;
+document.addEventListener('touchstart',function(e){if(e.touches.length===1){tx=e.touches[0].clientX;ty=e.touches[0].clientY}},{passive:true});
+document.addEventListener('touchend',function(e){
+  if(tx==null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){dx<0?next():prev()}
+},{passive:true});
+
+/* rotate hint */
+var rot=document.getElementById('rotate');
+function checkRot(){rot.classList.toggle('show',window.matchMedia('(orientation: portrait)').matches&&window.innerWidth<640)}
+window.addEventListener('resize',checkRot);checkRot();
+document.getElementById('rotDismiss').addEventListener('click',function(){rot.classList.remove('show')});
+
+/* init */
+updateHUD();buildOverview();animateCounters(slides[0]);
+})();
+</script>
+</body>
+</html>

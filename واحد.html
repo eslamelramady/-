@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PR &amp; Outreach Plan — Hult Prize Tanta Campus Hackathon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --ink:#0B0510; --ink-2:#150A20; --surf:#1C1029; --surf-2:#251536; --surf-3:#301C46;
+  --line:#3E2559; --line-2:#553173; --scrim:rgba(6,3,10,.78);
+
+  --mag:#FF2D8A; --mag-deep:#E5007D; --vio:#8B5CF6; --cyan:#22D3EE;
+  --lime:#A3E635; --amber:#FFB020; --coral:#FF6B4A;
+  --ok:#34D399; --warn:#FBBF24; --bad:#FB7185; --info:#38BDF8;
+
+  --txt:#F8F0FA; --txt-2:#CBBBDC; --mut:#A392BC; --dim:#7C6C97;
+
+  --accent:var(--mag);
+  --grad-hero:linear-gradient(104deg,#FF2D8A 0%,#FF6B4A 38%,#FFB020 72%,#22D3EE 100%);
+  --grad-mag:linear-gradient(120deg,#FF2D8A,#8B5CF6);
+  --grad-cool:linear-gradient(120deg,#22D3EE,#A3E635);
+  --grad-warm:linear-gradient(120deg,#FFB020,#FF2D8A);
+
+  --fs-hero:74px; --fs-h1:50px; --fs-h2:32px; --fs-h3:21px;
+  --fs-lead:18.5px; --fs-body:15px; --fs-sm:13px; --fs-xs:11.5px; --fs-micro:10px;
+
+  --pad-x:64px; --pad-y:52px;
+  --r-s:10px; --r-m:16px; --r-l:24px;
+  --dur:620ms; --ease:cubic-bezier(.22,.9,.24,1);
+  --topbar:58px; --botbar:52px;
+
+  --f-disp:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --f-body:'Inter','Segoe UI',system-ui,sans-serif;
+  --f-serif:'Instrument Serif',Georgia,serif;
+  --f-mono:'JetBrains Mono',ui-monospace,'Courier New',monospace;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+*{scrollbar-width:thin;scrollbar-color:var(--mag-deep) var(--ink-2)}
+*::-webkit-scrollbar{width:11px;height:11px}
+*::-webkit-scrollbar-track{background:var(--ink-2);border-radius:99px}
+*::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--mag),var(--vio));border-radius:99px;border:3px solid var(--ink-2)}
+*::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--amber),var(--mag))}
+*::-webkit-scrollbar-corner{background:var(--ink-2)}
+
+html,body{height:100%}
+body{
+  background:var(--ink);color:var(--txt);font-family:var(--f-body);
+  font-size:var(--fs-body);line-height:1.65;overflow:hidden;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4{font-family:var(--f-disp);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.mono{font-family:var(--f-mono);font-variant-ligatures:none}
+.serif{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:0}
+
+/* ============================================================
+   AMBIENT BACKGROUND
+   ============================================================ */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-mesh{position:absolute;inset:-25%;
+  background:
+    radial-gradient(42% 36% at 84% 6%, rgba(255,45,138,.34), transparent 62%),
+    radial-gradient(38% 40% at 8% 20%, rgba(139,92,246,.30), transparent 64%),
+    radial-gradient(44% 44% at 52% 100%, rgba(34,211,238,.20), transparent 66%),
+    radial-gradient(28% 30% at 94% 76%, rgba(255,176,32,.18), transparent 66%);
+  transition:opacity .8s ease}
+.bg-aur{position:absolute;border-radius:50%;filter:blur(96px);mix-blend-mode:screen;opacity:.4;
+  transition:background 1.1s ease}
+.bg-aur.a1{width:56vw;height:56vw;top:-18vw;right:-12vw;background:var(--accent);animation:drift-a 30s ease-in-out infinite}
+.bg-aur.a2{width:46vw;height:46vw;bottom:-16vw;left:-10vw;background:var(--vio);animation:drift-b 38s ease-in-out infinite}
+.bg-aur.a3{width:34vw;height:34vw;top:42%;left:40%;background:var(--cyan);opacity:.2;animation:drift-c 44s ease-in-out infinite}
+@keyframes drift-a{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-8vw,7vw) scale(1.16)}}
+@keyframes drift-b{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(9vw,-6vw) scale(1.12)}}
+@keyframes drift-c{0%,100%{transform:translate(0,0)}50%{transform:translate(-10vw,-8vw)}}
+.bg-grid{position:absolute;inset:0;opacity:.3;
+  background-image:linear-gradient(rgba(139,92,246,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,.10) 1px,transparent 1px);
+  background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(ellipse 78% 62% at 50% 34%,#000,transparent 80%);
+  mask-image:radial-gradient(ellipse 78% 62% at 50% 34%,#000,transparent 80%)}
+.bg-grain{position:absolute;inset:0;opacity:.055;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+.bg-vig{position:absolute;inset:0;background:radial-gradient(ellipse 90% 80% at 50% 50%,transparent 40%,rgba(6,3,10,.72) 100%)}
+body.no-ambient .bg-aur{animation:none}
+body.no-ambient .bg-mesh{opacity:.55}
+
+/* ============================================================
+   APP CHROME
+   ============================================================ */
+.app{position:relative;z-index:2;height:100%;display:flex;flex-direction:column}
+
+.topbar{height:var(--topbar);flex:none;display:flex;align-items:center;gap:14px;padding:0 18px;
+  background:rgba(11,5,16,.78);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);position:relative;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand-mark{width:32px;height:32px;border-radius:10px;background:var(--grad-mag);display:grid;place-items:center;
+  font-family:var(--f-disp);font-weight:800;font-size:14px;color:#fff;box-shadow:0 0 20px -4px var(--mag)}
+.brand-txt{line-height:1.15}
+.brand-txt b{display:block;font-family:var(--f-disp);font-weight:700;font-size:13.5px;letter-spacing:-.01em}
+.brand-txt span{display:block;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.16em;color:var(--cyan)}
+
+.stepnav{display:flex;gap:3px;margin:0 auto;overflow:hidden}
+.stepnav button{display:flex;align-items:center;gap:7px;padding:6px 11px;border-radius:9px;
+  font-size:12px;font-weight:600;color:var(--mut);transition:.2s;white-space:nowrap}
+.stepnav button i{font-family:var(--f-mono);font-style:normal;font-size:10px;color:var(--dim);
+  border:1px solid var(--line);border-radius:5px;padding:1px 4px;transition:.2s}
+.stepnav button:hover{color:var(--txt);background:var(--surf-2)}
+.stepnav button.on{color:var(--txt);background:linear-gradient(120deg,rgba(255,45,138,.22),rgba(139,92,246,.2));box-shadow:inset 0 0 0 1px var(--line-2)}
+.stepnav button.on i{color:var(--mag);border-color:var(--mag)}
+
+.tools{display:flex;align-items:center;gap:6px;flex:none}
+.counter{font-family:var(--f-mono);font-size:12px;color:var(--mut);padding:5px 10px;border-radius:8px;
+  background:var(--surf-2);border:1px solid var(--line);white-space:nowrap}
+.counter b{color:var(--txt)}
+.tbtn{width:34px;height:34px;border-radius:10px;background:var(--surf-2);border:1px solid var(--line);
+  display:grid;place-items:center;font-size:14px;transition:.2s;position:relative;color:var(--txt-2)}
+.tbtn:hover{border-color:var(--mag);color:var(--txt);transform:translateY(-1px)}
+.tbtn.on{background:linear-gradient(120deg,rgba(255,45,138,.3),rgba(139,92,246,.26));border-color:var(--mag);color:#fff}
+.tbtn.muted{opacity:.5}
+.tbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ring{position:absolute;inset:-3px;pointer-events:none}
+.ring circle{fill:none;stroke-width:2;transform:rotate(-90deg);transform-origin:50% 50%}
+.ring .trk{stroke:transparent}
+.ring .val{stroke:var(--lime);stroke-linecap:round;transition:stroke-dashoffset .12s linear}
+
+.botbar{height:var(--botbar);flex:none;display:flex;align-items:center;gap:14px;padding:0 18px;
+  background:rgba(11,5,16,.78);backdrop-filter:blur(20px);border-top:1px solid var(--line);position:relative;z-index:20}
+.progress{position:absolute;top:-1px;left:0;height:2px;background:var(--grad-cool);width:0;
+  transition:width .5s var(--ease);box-shadow:0 0 12px var(--lime)}
+.navbtn{display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:10px;background:var(--surf-2);
+  border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--txt-2);transition:.2s}
+.navbtn:hover:not(:disabled){border-color:var(--cyan);color:var(--txt);transform:translateY(-1px)}
+.navbtn:disabled{opacity:.32;cursor:not-allowed}
+.navbtn.primary{background:var(--grad-mag);border-color:transparent;color:#fff;box-shadow:0 8px 22px -12px var(--mag)}
+.dots{display:flex;gap:5px;margin:0 auto;flex-wrap:nowrap;overflow:hidden;max-width:60vw}
+.dot{width:7px;height:7px;border-radius:99px;background:var(--surf-3);border:1px solid var(--line);transition:.28s;flex:none}
+.dot:hover{background:var(--line-2);transform:scale(1.3)}
+.dot.on{width:22px;background:var(--grad-warm);border-color:transparent;box-shadow:0 0 10px -2px var(--mag)}
+.dot.past{background:var(--line-2)}
+.bothint{font-family:var(--f-mono);font-size:10.5px;color:var(--dim);white-space:nowrap}
+.bothint kbd{background:var(--surf-2);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:var(--txt-2)}
+
+/* ============================================================
+   STAGE + SLIDES
+   ============================================================ */
+.viewport{flex:1;position:relative;display:grid;place-items:center;overflow:hidden}
+.stage{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;padding:var(--pad-y) var(--pad-x);display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;pointer-events:none;will-change:transform,opacity;overflow:hidden}
+.slide.active{opacity:1;visibility:visible;pointer-events:auto}
+.slide.busy{visibility:visible}
+
+.ghost-n{position:absolute;right:44px;bottom:18px;font-family:var(--f-disp);font-weight:800;
+  font-size:210px;line-height:.8;color:rgba(255,255,255,.022);pointer-events:none;user-select:none;letter-spacing:-.05em}
+.s-foot{position:absolute;left:var(--pad-x);right:var(--pad-x);bottom:20px;display:flex;align-items:center;
+  justify-content:space-between;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;color:var(--dim);
+  border-top:1px solid rgba(62,37,89,.6);padding-top:9px}
+.s-foot .fl{display:flex;align-items:center;gap:8px}
+.s-foot .fdot{width:5px;height:5px;border-radius:99px;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+
+.kicker{display:inline-flex;align-items:center;gap:9px;font-family:var(--f-mono);font-size:10.5px;
+  letter-spacing:.2em;color:var(--accent);margin-bottom:12px;text-transform:uppercase}
+.kicker::before{content:"";width:26px;height:1px;background:currentColor;opacity:.7}
+.s-title{font-size:var(--fs-h1);margin-bottom:8px}
+.s-title .em{background:var(--grad-hero);-webkit-background-clip:text;background-clip:text;color:transparent}
+.s-sub{font-size:var(--fs-lead);color:var(--mut);max-width:74ch;margin-bottom:22px}
+.poetry{font-family:var(--f-serif);font-style:italic;font-size:23px;color:var(--txt-2);letter-spacing:.01em}
+.s-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+
+[data-r]{opacity:0;transform:translateY(16px);transition:opacity .58s var(--ease),transform .58s var(--ease)}
+.slide.revealed [data-r]{opacity:1;transform:none}
+body.no-ambient [data-r]{transition-duration:.2s}
+
+/* ---------- shared atoms ---------- */
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;
+  font-size:var(--fs-xs);font-weight:600;border:1px solid;white-space:nowrap;line-height:1.7}
+.c-mag{background:rgba(255,45,138,.14);border-color:rgba(255,45,138,.45);color:#FF7FB4}
+.c-vio{background:rgba(139,92,246,.16);border-color:rgba(139,92,246,.5);color:#B79BFF}
+.c-cy{background:rgba(34,211,238,.13);border-color:rgba(34,211,238,.45);color:#67E8F9}
+.c-li{background:rgba(163,230,53,.13);border-color:rgba(163,230,53,.45);color:#BEF264}
+.c-am{background:rgba(255,176,32,.13);border-color:rgba(255,176,32,.45);color:#FCD34D}
+.c-ok{background:rgba(52,211,153,.13);border-color:rgba(52,211,153,.45);color:#6EE7B7}
+.c-bad{background:rgba(251,113,133,.13);border-color:rgba(251,113,133,.45);color:#FDA4AF}
+.c-dim{background:rgba(124,108,151,.13);border-color:rgba(124,108,151,.42);color:var(--mut)}
+
+.card{background:linear-gradient(158deg,var(--surf),var(--ink-2));border:1px solid var(--line);border-radius:var(--r-m)}
+.pad{padding:18px}
+.note{border-radius:var(--r-m);padding:13px 16px;font-size:var(--fs-sm);color:var(--txt-2);
+  background:linear-gradient(120deg,rgba(56,189,248,.1),var(--surf));border:1px solid rgba(56,189,248,.32)}
+.note b{color:var(--info)}
+.note.warn{background:linear-gradient(120deg,rgba(251,191,36,.1),var(--surf));border-color:rgba(251,191,36,.32)}
+.note.warn b{color:var(--warn)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;border-radius:11px;
+  font-size:var(--fs-sm);font-weight:600;transition:.2s;border:1px solid var(--line);background:var(--surf-2);color:var(--txt-2)}
+.btn:hover{border-color:var(--cyan);color:var(--txt);transform:translateY(-1px)}
+.btn.p{background:var(--grad-mag);border-color:transparent;color:#fff;box-shadow:0 10px 26px -14px var(--mag)}
+.btn.g{background:var(--grad-cool);border-color:transparent;color:#062018;font-weight:700}
+.btn.sm{padding:6px 12px;font-size:var(--fs-xs);border-radius:9px}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+.tbl-wrap{overflow:auto;border:1px solid var(--line);border-radius:var(--r-m);background:rgba(21,10,32,.7)}
+table{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+thead th{position:sticky;top:0;background:linear-gradient(180deg,var(--surf-3),var(--surf-2));text-align:left;
+  padding:10px 13px;font-size:var(--fs-xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--cyan);border-bottom:1px solid var(--line-2);white-space:nowrap;z-index:2}
+tbody td{padding:10px 13px;border-bottom:1px solid rgba(62,37,89,.5);vertical-align:middle;color:var(--txt-2)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(139,92,246,.08)}
+td b{color:var(--txt);font-weight:600}
+
+/* ---------- S1 cover ---------- */
+.cover{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;flex:1;min-height:0}
+.cover-badge{display:inline-flex;align-items:center;gap:9px;padding:6px 14px;border-radius:99px;font-size:var(--fs-xs);
+  font-weight:600;letter-spacing:.06em;background:linear-gradient(120deg,rgba(255,45,138,.2),rgba(34,211,238,.14));
+  border:1px solid var(--line-2);margin-bottom:20px}
+.cover h1{font-size:var(--fs-hero);letter-spacing:-.035em;line-height:1.02}
+.cover h1 .em{background:var(--grad-hero);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover .evt{font-size:var(--fs-h3);color:var(--txt-2);margin-top:16px;font-family:var(--f-disp);font-weight:600}
+.cover .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.author{display:flex;align-items:center;gap:13px;margin-top:26px;padding:13px 17px;border-radius:var(--r-m);
+  background:linear-gradient(120deg,var(--surf),var(--ink-2));border:1px solid var(--line);width:fit-content}
+.author .av{width:42px;height:42px;border-radius:13px;background:var(--grad-warm);display:grid;place-items:center;
+  font-family:var(--f-disp);font-weight:800;color:#26100a;font-size:16px}
+.author b{display:block;font-size:var(--fs-body);font-weight:700}
+.author span{display:block;font-family:var(--f-mono);font-size:var(--fs-xs);color:var(--mut)}
+.begin{margin-top:22px;font-family:var(--f-mono);font-size:var(--fs-xs);color:var(--dim);display:flex;align-items:center;gap:9px}
+.begin .arrows{display:inline-flex;gap:4px}
+.begin .arrows span{width:22px;height:22px;border-radius:6px;border:1px solid var(--line-2);display:grid;place-items:center;
+  animation:nudge 2.2s ease-in-out infinite}
+.begin .arrows span:last-child{animation-delay:.25s}
+@keyframes nudge{0%,100%{transform:translateX(0);opacity:.55}50%{transform:translateX(3px);opacity:1}}
+.constellation{width:100%;height:auto;max-height:430px}
+
+/* ---------- S2 agenda ---------- */
+.agenda{display:grid;grid-template-columns:1fr 300px;gap:34px;align-items:center;flex:1;min-height:0}
+.ag-list{display:grid;gap:7px}
+.ag-row{display:grid;grid-template-columns:38px 1fr auto;gap:14px;align-items:center;padding:10px 14px;
+  border-radius:13px;background:linear-gradient(100deg,var(--surf),rgba(21,10,32,.4));border:1px solid var(--line);transition:.22s}
+.ag-row:hover{border-color:var(--line-2);transform:translateX(4px)}
+.ag-n{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-family:var(--f-mono);
+  font-size:13px;font-weight:600;background:var(--surf-3);color:var(--txt-2)}
+.ag-row:nth-child(1) .ag-n{background:var(--grad-mag);color:#fff}
+.ag-row:nth-child(2) .ag-n{background:linear-gradient(120deg,#8B5CF6,#22D3EE);color:#0b0510}
+.ag-row:nth-child(3) .ag-n{background:linear-gradient(120deg,#22D3EE,#A3E635);color:#0b0510}
+.ag-row:nth-child(4) .ag-n{background:linear-gradient(120deg,#A3E635,#FFB020);color:#0b0510}
+.ag-row:nth-child(5) .ag-n{background:linear-gradient(120deg,#FFB020,#FF6B4A);color:#0b0510}
+.ag-row:nth-child(6) .ag-n{background:linear-gradient(120deg,#FF6B4A,#FF2D8A);color:#fff}
+.ag-row:nth-child(7) .ag-n{background:linear-gradient(120deg,#FF2D8A,#8B5CF6);color:#fff}
+.ag-t{font-family:var(--f-disp);font-weight:700;font-size:var(--fs-h3);letter-spacing:-.01em}
+.ag-d{font-size:var(--fs-sm);color:var(--mut)}
+.ag-ic{font-size:19px;opacity:.85}
+.ag-side{padding:22px;border-radius:var(--r-l);background:linear-gradient(160deg,rgba(255,45,138,.12),var(--surf));
+  border:1px solid var(--line-2)}
+.ag-side .big{font-family:var(--f-disp);font-weight:800;font-size:56px;line-height:1;
+  background:var(--grad-hero);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ag-side p{font-size:var(--fs-sm);color:var(--mut);margin-top:10px}
+.ag-side hr{border:none;height:1px;background:var(--line);margin:16px 0}
+
+/* ---------- S3 targets ---------- */
+.rank-list{display:grid;gap:8px}
+.rank-row{display:grid;grid-template-columns:44px 1.05fr 1.5fr 96px;gap:16px;align-items:center;
+  padding:12px 16px;border-radius:14px;background:linear-gradient(100deg,var(--surf),rgba(21,10,32,.45));
+  border:1px solid var(--line);transition:.25s}
+.rank-row:hover{border-color:var(--line-2);transform:translateX(4px)}
+.rank-row.lead{border-color:rgba(255,45,138,.42);background:linear-gradient(100deg,rgba(255,45,138,.13),var(--surf))}
+.rk{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-family:var(--f-mono);
+  font-weight:600;font-size:15px;background:var(--surf-3);color:var(--txt-2)}
+.rank-row.lead .rk{background:var(--grad-warm);color:#26100a}
+.rk-name{display:flex;align-items:center;gap:9px;font-family:var(--f-disp);font-weight:700;font-size:16.5px;letter-spacing:-.01em}
+.rk-emoji{font-size:18px}
+.rk-type{margin-top:5px}
+.rk-why{font-size:var(--fs-sm);color:var(--mut);line-height:1.55}
+.rk-score{text-align:right}
+.rk-score b{font-family:var(--f-mono);font-size:19px;color:var(--amber);display:block;line-height:1.1}
+.rk-score span{font-family:var(--f-mono);font-size:9px;color:var(--dim);letter-spacing:.1em}
+.rk-bar{height:4px;border-radius:99px;background:var(--surf-3);margin-top:6px;overflow:hidden}
+.rk-bar i{display:block;height:100%;border-radius:99px;background:var(--grad-warm);transition:width .5s var(--ease)}
+
+/* ---------- S4 priority lab ---------- */
+.prio{display:grid;grid-template-columns:320px 1fr;gap:26px;flex:1;min-height:0;align-items:start}
+.panel{border-radius:var(--r-l);background:linear-gradient(160deg,var(--surf),var(--ink-2));border:1px solid var(--line-2);overflow:hidden}
+.panel-h{display:flex;align-items:center;gap:9px;padding:11px 15px;background:rgba(11,5,16,.5);border-bottom:1px solid var(--line)}
+.panel-h .t{font-family:var(--f-mono);font-size:var(--fs-xs);letter-spacing:.1em;color:var(--cyan);text-transform:uppercase}
+.panel-h .acts{margin-left:auto;display:flex;gap:6px}
+.panel-b{padding:15px}
+.ctrl{display:grid;gap:5px;margin-bottom:11px}
+.ctrl label{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);font-weight:600;color:var(--txt-2)}
+.ctrl label .v{margin-left:auto;font-family:var(--f-mono);font-size:var(--fs-xs);color:var(--amber);
+  background:var(--ink);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:99px;background:var(--surf-3);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;
+  background:var(--grad-mag);cursor:pointer;box-shadow:0 0 0 3px rgba(255,45,138,.2);transition:.15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.18)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--mag);cursor:pointer}
+.tog{display:flex;align-items:center;gap:9px;padding:7px 11px;border-radius:10px;background:var(--ink);
+  border:1px solid var(--line);cursor:pointer;transition:.18s;width:100%;text-align:left}
+.tog:hover{border-color:var(--line-2)}
+.tog .sw{width:32px;height:18px;border-radius:99px;background:var(--surf-3);position:relative;flex:none;transition:.22s}
+.tog .sw::after{content:"";position:absolute;top:3px;left:3px;width:12px;height:12px;border-radius:50%;background:var(--dim);transition:.22s}
+.tog.on .sw{background:var(--grad-cool)}
+.tog.on .sw::after{left:17px;background:#062018}
+.tog span.lb{font-size:var(--fs-xs);font-weight:600;color:var(--mut)}
+.tog.on span.lb{color:var(--txt)}
+.formula{font-family:var(--f-mono);font-size:var(--fs-xs);color:var(--lime);background:var(--ink);
+  border:1px solid var(--line);border-radius:10px;padding:9px 12px;line-height:1.7}
+.formula .op{color:var(--mag)}
+.matrix{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+.matrix th{padding:8px 10px;font-size:var(--fs-xs);color:var(--cyan);text-transform:uppercase;letter-spacing:.08em;text-align:center}
+.matrix th:first-child{text-align:left}
+.matrix td{padding:8px 10px;text-align:center;border-top:1px solid rgba(62,37,89,.5)}
+.matrix td:first-child{text-align:left;font-weight:600;color:var(--txt)}
+.pip{display:inline-flex;gap:3px}
+.pip i{width:6px;height:6px;border-radius:99px;background:var(--surf-3);display:block}
+.pip i.f{background:var(--grad-warm)}
+
+/* ---------- S5 contacts ---------- */
+.contact-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:11px}
+.cc{padding:15px;border-radius:var(--r-m);background:linear-gradient(165deg,var(--surf),var(--ink-2));
+  border:1px solid var(--line);display:flex;flex-direction:column;gap:9px;transition:.25s;position:relative;overflow:hidden}
+.cc::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent-c,var(--mag))}
+.cc:hover{transform:translateY(-4px);border-color:var(--line-2);box-shadow:0 20px 40px -24px rgba(255,45,138,.6)}
+.cc-emoji{font-size:22px}
+.cc-org{font-family:var(--f-disp);font-weight:700;font-size:14.5px;line-height:1.25;letter-spacing:-.01em}
+.cc-name{font-size:var(--fs-sm);font-weight:600;color:var(--txt)}
+.cc-role{font-size:var(--fs-xs);color:var(--mut);line-height:1.45}
+.cc hr{border:none;height:1px;background:var(--line);margin:2px 0}
+.cc-kv{font-family:var(--f-mono);font-size:9.5px;color:var(--txt-2);word-break:break-all;line-height:1.6}
+.cc-kv b{color:var(--dim);font-weight:400;display:block;font-size:8.5px;letter-spacing:.1em}
+.cc-foot{margin-top:auto;display:flex;flex-direction:column;gap:6px}
+
+/* ---------- S6 research trail ---------- */
+.trail-wrap{display:grid;grid-template-columns:1fr 330px;gap:26px;flex:1;min-height:0;align-items:center}
+.trail-steps{display:grid;gap:9px}
+.ts{display:grid;grid-template-columns:40px 1fr auto;gap:14px;align-items:center;padding:12px 16px;border-radius:14px;
+  background:linear-gradient(100deg,var(--surf),rgba(21,10,32,.4));border:1px solid var(--line)}
+.ts .ic{width:34px;height:34px;border-radius:11px;background:var(--surf-3);display:grid;place-items:center;font-size:16px}
+.ts b{font-family:var(--f-disp);font-weight:700;font-size:15.5px;display:block}
+.ts p{font-size:var(--fs-sm);color:var(--mut)}
+.ts .ord{font-family:var(--f-mono);font-size:11px;color:var(--dim)}
+.outcome-pair{display:grid;gap:11px}
+.oc{padding:15px;border-radius:var(--r-m);border:1px solid}
+.oc.good{background:linear-gradient(150deg,rgba(52,211,153,.11),var(--surf));border-color:rgba(52,211,153,.36)}
+.oc.fall{background:linear-gradient(150deg,rgba(251,191,36,.11),var(--surf));border-color:rgba(251,191,36,.36)}
+.oc h4{font-size:15px;margin-bottom:6px}
+.oc.good h4{color:var(--ok)} .oc.fall h4{color:var(--warn)}
+.oc p{font-size:var(--fs-sm);color:var(--txt-2)}
+
+/* ---------- S7 anatomy ---------- */
+.anat{display:grid;grid-template-columns:1fr 400px;gap:34px;flex:1;min-height:0;align-items:center}
+.blocks{display:grid;gap:8px}
+.blk{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;padding:12px 16px;border-radius:14px;
+  background:linear-gradient(100deg,var(--surf),rgba(21,10,32,.4));border:1px solid var(--line);
+  border-left:3px solid var(--bc,var(--mag));animation:bob 5s ease-in-out infinite}
+.blk:nth-child(2){animation-delay:.3s}.blk:nth-child(3){animation-delay:.6s}
+.blk:nth-child(4){animation-delay:.9s}.blk:nth-child(5){animation-delay:1.2s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.blk .n{font-family:var(--f-mono);font-size:15px;color:var(--bc,var(--mag));font-weight:600}
+.blk b{font-family:var(--f-disp);font-weight:700;font-size:15.5px;display:block;margin-bottom:2px}
+.blk p{font-size:var(--fs-sm);color:var(--mut)}
+.blk .ex{font-family:var(--f-serif);font-style:italic;font-size:14.5px;color:var(--txt-2);margin-top:4px}
+
+/* ---------- message slides ---------- */
+.msg-layout{display:grid;grid-template-columns:288px 1fr;gap:24px;flex:1;min-height:0}
+.recip{padding:17px;border-radius:var(--r-l);background:linear-gradient(160deg,rgba(255,45,138,.1),var(--surf));
+  border:1px solid var(--line-2);display:flex;flex-direction:column;gap:12px}
+.recip .mono-av{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-family:var(--f-disp);
+  font-weight:800;font-size:19px;color:#fff;background:var(--grad-mag)}
+.recip h4{font-size:17px;line-height:1.2}
+.recip .rl{font-size:var(--fs-sm);color:var(--mut)}
+.recip hr{border:none;height:1px;background:var(--line)}
+.ask-give{display:grid;gap:9px}
+.ag-box{padding:10px 12px;border-radius:11px;background:var(--ink);border:1px solid var(--line)}
+.ag-box .lbl{font-family:var(--f-mono);font-size:9px;letter-spacing:.14em;color:var(--dim);margin-bottom:4px}
+.ag-box ul{list-style:none;display:grid;gap:3px}
+.ag-box li{font-size:var(--fs-xs);color:var(--txt-2);display:flex;gap:7px}
+.ag-box li::before{content:"▸";color:var(--mag);flex:none}
+.ag-box.give li::before{content:"▸";color:var(--lime)}
+
+.composer{border-radius:var(--r-l);background:linear-gradient(165deg,var(--surf),var(--ink-2));
+  border:1px solid var(--line-2);display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.comp-h{display:flex;align-items:center;gap:10px;padding:11px 16px;background:rgba(11,5,16,.5);border-bottom:1px solid var(--line);flex:none}
+.comp-dots{display:flex;gap:5px}
+.comp-dots i{width:8px;height:8px;border-radius:99px;display:block}
+.comp-h .file{font-family:var(--f-mono);font-size:var(--fs-xs);color:var(--mut)}
+.comp-h .acts{margin-left:auto;display:flex;gap:6px}
+.comp-meta{padding:11px 18px;border-bottom:1px dashed var(--line);display:grid;gap:4px;flex:none}
+.comp-meta div{display:flex;gap:9px;font-size:var(--fs-sm)}
+.comp-meta b{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.12em;color:var(--dim);min-width:64px;padding-top:3px}
+.comp-meta span{color:var(--txt-2)}
+.comp-meta .subj{color:var(--amber);font-weight:600}
+.mail-body{padding:16px 18px;overflow:auto;flex:1;min-height:0;font-size:14.2px;line-height:1.78;color:#E9DEF3}
+.mail-body p{margin-bottom:11px;white-space:pre-wrap}
+.mail-body p:last-child{margin-bottom:0}
+.mail-body .sig{color:var(--mut);font-size:var(--fs-sm)}
+.comp-f{padding:9px 16px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;background:rgba(11,5,16,.35);flex:none}
+.mstat{font-family:var(--f-mono);font-size:9.5px;color:var(--dim);background:var(--ink);border:1px solid var(--line);
+  border-radius:7px;padding:3px 8px}
+.mstat b{color:var(--lime)}
+
+/* ---------- S11/12 follow-up ---------- */
+.tl{position:relative;padding:34px 10px 6px}
+.tl-axis{height:4px;border-radius:99px;background:var(--surf-3);position:relative}
+.tl-fill{position:absolute;top:0;left:0;height:100%;border-radius:99px;background:var(--grad-warm);width:0;transition:width .45s linear}
+.tl-marks{position:relative;height:104px;margin-top:-11px}
+.mk{position:absolute;transform:translateX(-50%);text-align:center;width:118px}
+.mk .d{width:15px;height:15px;border-radius:50%;background:var(--surf-3);border:2px solid var(--line-2);margin:0 auto 8px;transition:.3s}
+.mk.on .d{background:var(--mag);border-color:var(--mag);box-shadow:0 0 0 5px rgba(255,45,138,.18)}
+.mk.stop .d{background:var(--bad);border-color:var(--bad);box-shadow:0 0 0 5px rgba(251,113,133,.18)}
+.mk .lb{font-size:var(--fs-sm);font-weight:600;color:var(--mut);line-height:1.35}
+.mk.on .lb{color:var(--txt)}
+.mk .dt{font-family:var(--f-mono);font-size:10px;color:var(--dim);margin-top:2px}
+.tl-log{background:#08040E;border:1px solid var(--line);border-radius:12px;padding:11px 14px;
+  font-family:var(--f-mono);font-size:11.5px;height:112px;overflow:auto}
+.tl-log .ln{padding:3px 0;display:flex;gap:9px;animation:sl-in .3s ease}
+@keyframes sl-in{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+.tl-log .k{color:var(--dim);flex:none}
+.tl-log .ok{color:var(--ok)}.tl-log .wa{color:var(--warn)}.tl-log .er{color:var(--bad)}.tl-log .in{color:var(--info)}
+
+/* ---------- S13 database ---------- */
+.db-top{display:grid;grid-template-columns:1fr 320px;gap:22px;margin-bottom:14px}
+.cols-11{display:flex;flex-wrap:wrap;gap:6px}
+.col-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:9px;background:var(--surf-2);
+  border:1px solid var(--line);font-size:var(--fs-xs);color:var(--txt-2)}
+.col-chip i{font-family:var(--f-mono);font-style:normal;font-size:9px;color:var(--mag);
+  border:1px solid rgba(255,45,138,.4);border-radius:4px;padding:0 4px}
+.sheet-box{padding:14px;border-radius:var(--r-m);background:linear-gradient(150deg,rgba(163,230,53,.09),var(--surf));border:1px solid rgba(163,230,53,.3)}
+.sheet-box .lbl{font-family:var(--f-mono);font-size:9px;letter-spacing:.14em;color:var(--lime);margin-bottom:7px}
+.sheet-in{width:100%;padding:7px 10px;border-radius:9px;background:var(--ink);border:1px solid var(--line);
+  font-family:var(--f-mono);font-size:10.5px;color:var(--txt-2)}
+.sheet-in:focus{outline:none;border-color:var(--cyan)}
+.sheet-box .row{display:flex;gap:6px;margin-top:8px}
+
+/* ---------- S14 simulation setup ---------- */
+.sim-setup{display:grid;grid-template-columns:320px 1fr;gap:26px;flex:1;min-height:0;align-items:center}
+.scen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.sc{padding:18px;border-radius:var(--r-l);border:1px solid var(--line);background:linear-gradient(165deg,var(--surf),var(--ink-2));
+  position:relative;overflow:hidden;transition:.25s}
+.sc:hover{transform:translateY(-5px)}
+.sc .letter{position:absolute;top:10px;right:14px;font-family:var(--f-disp);font-weight:800;font-size:46px;opacity:.1;line-height:1}
+.sc .em{font-size:26px;margin-bottom:9px;display:block}
+.sc h4{font-size:17px;margin-bottom:6px}
+.sc p{font-size:var(--fs-sm);color:var(--mut)}
+.sc.a{border-color:rgba(52,211,153,.36)} .sc.a h4{color:var(--ok)}
+.sc.b{border-color:rgba(251,191,36,.36)} .sc.b h4{color:var(--warn)}
+.sc.c{border-color:rgba(251,113,133,.36)} .sc.c h4{color:var(--bad)}
+
+/* ---------- chat / simulation replies ---------- */
+.sim-layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;flex:1;min-height:0}
+.chat{border-radius:var(--r-l);background:radial-gradient(70% 50% at 20% 0%,rgba(139,92,246,.1),transparent 70%),var(--ink-2);
+  border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:11px;overflow:auto}
+.bub{max-width:94%;padding:12px 15px;border-radius:16px;font-size:13.6px;line-height:1.7;white-space:pre-wrap}
+.bub .who{display:block;font-family:var(--f-mono);font-size:9px;letter-spacing:.12em;margin-bottom:6px}
+.bub.them{align-self:flex-start;background:var(--surf-2);border:1px solid var(--line-2);border-bottom-left-radius:5px}
+.bub.them .who{color:var(--cyan)}
+.bub.us{align-self:flex-end;background:linear-gradient(135deg,rgba(255,45,138,.2),rgba(139,92,246,.2));
+  border:1px solid rgba(255,45,138,.5);border-bottom-right-radius:5px}
+.bub.us .who{color:var(--amber)}
+.reply-card{border-radius:var(--r-l);background:linear-gradient(165deg,var(--surf),var(--ink-2));border:1px solid var(--line-2);
+  display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.reply-body{padding:15px 17px;overflow:auto;flex:1;min-height:0;font-size:13.6px;line-height:1.75;color:#E9DEF3}
+.reply-body p{margin-bottom:10px;white-space:pre-wrap}
+.reply-body p:last-child{margin-bottom:0}
+.outcome-strip{padding:11px 16px;border-top:1px solid var(--line);display:flex;gap:9px;align-items:center;flex-wrap:wrap;flex:none}
+.outcome-strip .lbl{font-family:var(--f-mono);font-size:9px;letter-spacing:.14em;color:var(--dim)}
+
+/* ---------- S18 thinking ---------- */
+.think-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.think-grid .tk:nth-child(4),.think-grid .tk:nth-child(5){grid-column:span 1}
+.tk{padding:17px;border-radius:var(--r-m);background:linear-gradient(165deg,var(--surf),var(--ink-2));
+  border:1px solid var(--line);border-top:2px solid var(--tc,var(--mag));transition:.25s}
+.tk:hover{transform:translateY(-4px);border-color:var(--line-2)}
+.tk .em{font-size:20px;margin-bottom:8px;display:block}
+.tk h4{font-size:15.5px;margin-bottom:6px}
+.tk p{font-size:var(--fs-sm);color:var(--mut);line-height:1.6}
+
+/* ---------- S19 thanks ---------- */
+.thanks{flex:1;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;min-height:0}
+.thanks h1{font-size:96px;letter-spacing:-.045em;line-height:.95}
+.thanks h1 .em{background:var(--grad-hero);-webkit-background-clip:text;background-clip:text;color:transparent}
+.thanks .poetry{font-size:26px;margin-top:18px;max-width:22ch}
+.keycard{padding:20px;border-radius:var(--r-l);background:linear-gradient(160deg,var(--surf),var(--ink-2));border:1px solid var(--line-2)}
+.keycard h4{font-family:var(--f-mono);font-size:10px;letter-spacing:.18em;color:var(--cyan);margin-bottom:14px;font-weight:600}
+.keyrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0;font-size:var(--fs-sm);color:var(--mut)}
+.keyrow kbd{font-family:var(--f-mono);font-size:10.5px;background:var(--surf-2);border:1px solid var(--line-2);
+  border-bottom-width:2px;border-radius:6px;padding:2px 8px;color:var(--txt)}
+
+/* ============================================================
+   OVERLAYS
+   ============================================================ */
+.scrim{position:fixed;inset:0;background:var(--scrim);backdrop-filter:blur(6px);z-index:60;opacity:0;pointer-events:none;transition:.3s}
+.scrim.on{opacity:1;pointer-events:auto}
+
+.overlay{position:fixed;inset:0;z-index:70;background:rgba(9,4,14,.96);backdrop-filter:blur(20px);
+  display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:.3s}
+.overlay.on{opacity:1;pointer-events:auto}
+.ov-h{flex:none;display:flex;align-items:center;gap:14px;padding:16px 22px;border-bottom:1px solid var(--line)}
+.ov-h h3{font-size:19px}
+.ov-h .sub{font-family:var(--f-mono);font-size:11px;color:var(--dim)}
+.ov-h .acts{margin-left:auto;display:flex;gap:8px}
+.ov-b{flex:1;overflow:auto;padding:22px}
+.grid-thumbs{display:grid;grid-template-columns:repeat(auto-fill,280px);gap:18px;justify-content:center}
+.thumb-card{width:280px;text-align:left;transition:.22s}
+.thumb-card:hover{transform:translateY(-4px)}
+.thumb{width:280px;height:157.5px;border-radius:12px;overflow:hidden;position:relative;
+  border:1px solid var(--line);background:var(--ink-2)}
+.thumb-card.on .thumb{border-color:var(--mag);box-shadow:0 0 0 2px rgba(255,45,138,.35),0 16px 34px -18px var(--mag)}
+.thumb-canvas{width:1280px;height:720px;transform:scale(.21875);transform-origin:top left;position:absolute;top:0;left:0}
+.thumb-canvas .slide{opacity:1!important;visibility:visible!important;position:absolute;inset:0}
+.thumb *{animation:none!important;transition:none!important}
+.thumb [data-r]{opacity:1!important;transform:none!important}
+.thumb-meta{display:flex;align-items:center;gap:9px;margin-top:9px}
+.thumb-meta .n{font-family:var(--f-mono);font-size:11px;color:var(--mag);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.thumb-meta .t{font-size:12.5px;font-weight:600;color:var(--txt-2);line-height:1.3}
+.thumb-card.on .thumb-meta .t{color:var(--txt)}
+
+.drawer{position:fixed;top:0;bottom:0;right:0;width:min(392px,92vw);z-index:80;
+  background:linear-gradient(170deg,var(--surf),var(--ink-2));border-left:1px solid var(--line-2);
+  transform:translateX(104%);transition:transform .38s var(--ease);display:flex;flex-direction:column;
+  box-shadow:-30px 0 70px rgba(0,0,0,.6)}
+.drawer.on{transform:none}
+.dr-h{flex:none;padding:17px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.dr-h h3{font-size:17px}
+.dr-b{flex:1;overflow:auto;padding:20px;display:grid;gap:20px;align-content:start}
+.dr-f{flex:none;padding:16px 20px;border-top:1px solid var(--line)}
+.setting .st{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.16em;color:var(--cyan);margin-bottom:9px;text-transform:uppercase}
+.seg{display:grid;gap:5px;grid-template-columns:repeat(3,1fr)}
+.seg.two{grid-template-columns:repeat(2,1fr)}
+.seg.four{grid-template-columns:repeat(4,1fr)}
+.seg button{padding:8px 6px;border-radius:9px;background:var(--ink);border:1px solid var(--line);
+  font-size:11.5px;font-weight:600;color:var(--mut);transition:.18s;text-align:center}
+.seg button:hover{border-color:var(--line-2);color:var(--txt)}
+.seg button.on{background:var(--grad-mag);border-color:transparent;color:#fff}
+.setting .hint{font-size:11px;color:var(--dim);margin-top:7px;line-height:1.5}
+
+.rotate{position:fixed;left:12px;right:12px;bottom:74px;z-index:55;padding:13px 16px;border-radius:14px;
+  background:linear-gradient(120deg,rgba(255,176,32,.16),var(--surf));border:1px solid rgba(255,176,32,.4);
+  display:none;align-items:center;gap:12px;font-size:12.5px;color:var(--txt-2)}
+.rotate.on{display:flex}
+.rotate .em{font-size:20px}
+.rotate button{margin-left:auto;flex:none}
+
+.toasts{position:fixed;left:18px;bottom:70px;z-index:95;display:flex;flex-direction:column;gap:9px;max-width:min(360px,90vw)}
+.toast{display:flex;align-items:center;gap:11px;padding:11px 15px;border-radius:13px;
+  background:linear-gradient(140deg,var(--surf-2),var(--ink-2));border:1px solid var(--line-2);
+  box-shadow:0 18px 40px -18px #000;font-size:12.5px;font-weight:500;animation:t-in .32s var(--ease)}
+@keyframes t-in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.toast.out{animation:t-out .28s ease forwards}
+@keyframes t-out{to{opacity:0;transform:translateX(-20px)}}
+.toast.ok{border-color:rgba(52,211,153,.5)}
+.toast.bad{border-color:rgba(251,113,133,.5)}
+.toast .em{font-size:16px}
+
+.noscript{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--ink);padding:30px;text-align:center}
+
+/* ============================================================
+   COMPACT (flow) MODE
+   ============================================================ */
+.app.compact{--fs-hero:38px;--fs-h1:27px;--fs-h2:21px;--fs-h3:16.5px;--fs-lead:15px;--fs-body:14.5px;
+  --fs-sm:12.8px;--fs-xs:11.3px;--fs-micro:9.5px;--pad-x:18px;--pad-y:22px;--topbar:52px;--botbar:48px}
+.app.compact .viewport{display:block}
+.app.compact .stage{width:100%;height:100%;transform:none!important}
+.app.compact .slide{overflow-y:auto;overflow-x:hidden;padding-bottom:56px}
+.app.compact .s-body{justify-content:flex-start}
+.app.compact .stepnav{display:none}
+.app.compact .bothint{display:none}
+.app.compact .dots{max-width:44vw}
+.app.compact .ghost-n{font-size:110px;right:12px;bottom:34px}
+.app.compact .s-foot{position:static;margin-top:22px;left:auto;right:auto;bottom:auto}
+.app.compact .cover,.app.compact .agenda,.app.compact .prio,.app.compact .trail-wrap,.app.compact .anat,
+.app.compact .msg-layout,.app.compact .sim-setup,.app.compact .sim-layout,.app.compact .thanks,.app.compact .db-top{grid-template-columns:1fr;gap:18px}
+.app.compact .contact-grid{grid-template-columns:1fr 1fr;gap:9px}
+.app.compact .scen-grid{grid-template-columns:1fr}
+.app.compact .think-grid{grid-template-columns:1fr}
+.app.compact .rank-row{grid-template-columns:34px 1fr;gap:10px;row-gap:8px}
+.app.compact .rank-row .rk-why{grid-column:1/-1}
+.app.compact .rank-row .rk-score{grid-column:2;text-align:left;display:flex;align-items:center;gap:10px}
+.app.compact .rank-row .rk-score .rk-bar{flex:1;margin-top:0}
+.app.compact .ag-row{grid-template-columns:32px 1fr;gap:11px}
+.app.compact .ag-ic{display:none}
+.app.compact .composer,.app.compact .reply-card{min-height:340px}
+.app.compact .mail-body,.app.compact .reply-body{max-height:none}
+.app.compact .chat{max-height:none}
+.app.compact .constellation{max-height:260px}
+.app.compact .thanks h1{font-size:46px}
+.app.compact .thanks .poetry{font-size:19px;max-width:none}
+.app.compact .tbl-wrap{max-height:none}
+.app.compact .matrix{font-size:11.5px}
+.app.compact .tl-marks{height:118px}
+.app.compact .mk{width:78px}
+.app.compact .mk .lb{font-size:10.5px}
+.app.compact .brand-txt span{display:none}
+.app.compact .counter{font-size:11px;padding:4px 8px}
+.app.compact .tbtn{width:31px;height:31px}
+.app.compact .navbtn{padding:6px 11px;font-size:11.5px}
+.app.compact .cols-11{gap:5px}
+.app.compact .poetry{font-size:18px}
+
+@media (max-width:640px){
+  .grid-thumbs{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .thumb-card{width:100%}
+  .thumb{width:100%;height:auto;aspect-ratio:16/9}
+  .ov-b{padding:14px}
+  .toasts{left:12px;right:12px;bottom:62px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.06s!important}
+}
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <div class="bg-mesh"></div>
+  <div class="bg-aur a1"></div><div class="bg-aur a2"></div><div class="bg-aur a3"></div>
+  <div class="bg-grid"></div><div class="bg-grain"></div><div class="bg-vig"></div>
+</div>
+
+<div class="app" id="app">
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">HP</div>
+      <div class="brand-txt"><b>PR &amp; Outreach Plan</b><span>HULT PRIZE · TANTA</span></div>
+    </div>
+    <nav class="stepnav" id="stepnav" aria-label="Plan steps"></nav>
+    <div class="tools">
+      <div class="counter"><b id="cNow">01</b> / <span id="cAll">19</span></div>
+      <button class="tbtn" id="btnSound" title="Sound (M)" aria-label="Toggle sound">
+        <svg viewBox="0 0 24 24" id="icSound"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      </button>
+      <button class="tbtn" id="btnPlay" title="Autoplay (P)" aria-label="Toggle autoplay">
+        <svg viewBox="0 0 24 24" id="icPlay"><path d="M7 4.5v15l12-7.5z"/></svg>
+        <svg class="ring" viewBox="0 0 40 40"><circle class="trk" cx="20" cy="20" r="18"/><circle class="val" id="playRing" cx="20" cy="20" r="18" stroke-dasharray="113" stroke-dashoffset="113"/></svg>
+      </button>
+      <button class="tbtn" id="btnGrid" title="All slides (G)" aria-label="All slides">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </button>
+      <button class="tbtn" id="btnSet" title="Show settings (S)" aria-label="Show settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-2.87 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 2.6 15H2.5a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 7a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 2.6h.1a2 2 0 1 1 4 0v.1A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 21.4 9v.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.9 1.9z"/></svg>
+      </button>
+      <button class="tbtn" id="btnFull" title="Fullscreen (F)" aria-label="Fullscreen">
+        <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= STAGE ================= -->
+  <div class="viewport" id="viewport">
+    <div class="stage" id="stage">
+
+      <!-- ========== 01 COVER ========== -->
+      <section class="slide" id="sl1" data-title="Cover" data-kicker="PR Strategy Workshop · Task 2" data-accent="#FF2D8A">
+        <div class="ghost-n">01</div>
+        <div class="cover">
+          <div>
+            <div class="cover-badge" data-r>◆ PR STRATEGY WORKSHOP · TASK 2</div>
+            <h1 data-r>PR &amp;<br><span class="em">Outreach</span> Plan</h1>
+            <div class="evt" data-r>Hult Prize Tanta Campus Hackathon</div>
+            <div class="meta" data-r>
+              <span class="chip c-mag">5 targets</span>
+              <span class="chip c-cy">3 message templates</span>
+              <span class="chip c-li">11-column tracker</span>
+              <span class="chip c-am">3 reply scenarios</span>
+            </div>
+            <div class="author" data-r>
+              <div class="av">EE</div>
+              <div><b>Eslam Elramady</b><span>PR LEAD · DECEMBER 2026</span></div>
+            </div>
+            <div class="begin" data-r>
+              <span class="arrows"><span>←</span><span>→</span></span> or swipe to begin · G for all slides
+            </div>
+          </div>
+          <div data-r>
+            <svg class="constellation" viewBox="0 0 460 440" role="img" aria-label="Five outreach targets connected to the hackathon">
+              <defs>
+                <linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF2D8A"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+                <radialGradient id="cg2"><stop offset="0" stop-color="#FFB020" stop-opacity=".55"/><stop offset="1" stop-color="#FFB020" stop-opacity="0"/></radialGradient>
+                <path id="e1" d="M230 220 L230 62"/>
+                <path id="e2" d="M230 220 L392 152"/>
+                <path id="e3" d="M230 220 L332 372"/>
+                <path id="e4" d="M230 220 L128 372"/>
+                <path id="e5" d="M230 220 L68 152"/>
+              </defs>
+              <circle cx="230" cy="220" r="130" fill="url(#cg2)"/>
+              <g stroke="#553173" stroke-width="1.2" fill="none" opacity=".85">
+                <use href="#e1"/><use href="#e2"/><use href="#e3"/><use href="#e4"/><use href="#e5"/>
+              </g>
+              <g stroke="#FF2D8A" stroke-width="1.4" fill="none" stroke-dasharray="5 8" opacity=".9">
+                <use href="#e1"><animate attributeName="stroke-dashoffset" from="26" to="0" dur="1.6s" repeatCount="indefinite"/></use>
+                <use href="#e2"><animate attributeName="stroke-dashoffset" from="26" to="0" dur="1.9s" repeatCount="indefinite"/></use>
+                <use href="#e3"><animate attributeName="stroke-dashoffset" from="26" to="0" dur="2.2s" repeatCount="indefinite"/></use>
+                <use href="#e4"><animate attributeName="stroke-dashoffset" from="26" to="0" dur="1.75s" repeatCount="indefinite"/></use>
+                <use href="#e5"><animate attributeName="stroke-dashoffset" from="26" to="0" dur="2.05s" repeatCount="indefinite"/></use>
+              </g>
+              <g fill="#A3E635">
+                <circle r="3.4"><animateMotion dur="3.1s" repeatCount="indefinite"><mpath href="#e1"/></animateMotion></circle>
+                <circle r="3.4" fill="#22D3EE"><animateMotion dur="3.6s" begin=".4s" repeatCount="indefinite"><mpath href="#e2"/></animateMotion></circle>
+                <circle r="3.4" fill="#FFB020"><animateMotion dur="4.1s" begin=".8s" repeatCount="indefinite"><mpath href="#e3"/></animateMotion></circle>
+                <circle r="3.4" fill="#FF6B4A"><animateMotion dur="3.3s" begin="1.2s" repeatCount="indefinite"><mpath href="#e4"/></animateMotion></circle>
+                <circle r="3.4" fill="#B79BFF"><animateMotion dur="3.9s" begin="1.6s" repeatCount="indefinite"><mpath href="#e5"/></animateMotion></circle>
+              </g>
+              <g>
+                <circle cx="230" cy="220" r="52" fill="url(#cg1)" opacity=".22"/>
+                <circle cx="230" cy="220" r="52" fill="none" stroke="#FF2D8A" stroke-width="1.4"/>
+                <circle cx="230" cy="220" r="64" fill="none" stroke="#FF2D8A" stroke-width=".8" opacity=".35">
+                  <animate attributeName="r" values="58;74;58" dur="4s" repeatCount="indefinite"/>
+                  <animate attributeName="opacity" values=".4;0;.4" dur="4s" repeatCount="indefinite"/>
+                </circle>
+                <text x="230" y="214" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="15" fill="#F8F0FA">HACKATHON</text>
+                <text x="230" y="234" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#67E8F9">TANTA · 24H</text>
+              </g>
+              <g font-family="Inter,sans-serif" font-size="11" fill="#CBBBDC">
+                <g><circle cx="230" cy="62" r="24" fill="#1C1029" stroke="#8B5CF6"/><text x="230" y="67" text-anchor="middle" font-size="17">🎓</text><text x="230" y="30" text-anchor="middle" font-weight="600" fill="#F8F0FA">Tanta University</text></g>
+                <g><circle cx="392" cy="152" r="24" fill="#1C1029" stroke="#FFB020"/><text x="392" y="157" text-anchor="middle" font-size="17">🏟️</text><text x="392" y="196" text-anchor="middle" font-weight="600" fill="#F8F0FA">Sporting Club</text></g>
+                <g><circle cx="332" cy="372" r="24" fill="#1C1029" stroke="#FF2D8A"/><text x="332" y="377" text-anchor="middle" font-size="17">🎤</text><text x="332" y="416" text-anchor="middle" font-weight="600" fill="#F8F0FA">Osama El Zero</text></g>
+                <g><circle cx="128" cy="372" r="24" fill="#1C1029" stroke="#22D3EE"/><text x="128" y="377" text-anchor="middle" font-size="17">🤖</text><text x="128" y="416" text-anchor="middle" font-weight="600" fill="#F8F0FA">Learn AI Academy</text></g>
+                <g><circle cx="68" cy="152" r="24" fill="#1C1029" stroke="#A3E635"/><text x="68" y="157" text-anchor="middle" font-size="17">🚀</text><text x="68" y="196" text-anchor="middle" font-weight="600" fill="#F8F0FA">Innovation Hub</text></g>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="s-foot"><span class="fl"><span class="fdot"></span>HULT PRIZE · TANTA CAMPUS HACKATHON</span><span>01</span></div>
+      </section>
+
+      <!-- ========== 02 AGENDA ========== -->
+      <section class="slide" id="sl2" data-title="Agenda" data-kicker="What this plan covers" data-accent="#8B5CF6">
+        <div class="ghost-n">02</div>
+        <div class="kicker" data-r>Agenda</div>
+        <h2 class="s-title" data-r>What this plan <span class="em">covers</span></h2>
+        <div class="agenda">
+          <div class="ag-list">
+            <div class="ag-row" data-r><div class="ag-n">1</div><div><div class="ag-t">Target Selection</div><div class="ag-d">Five organizations from our stakeholder map, ranked by priority</div></div><div class="ag-ic">🎯</div></div>
+            <div class="ag-row" data-r><div class="ag-n">2</div><div><div class="ag-t">Contact Research</div><div class="ag-d">The person inside each organization who can actually say yes</div></div><div class="ag-ic">🕵️</div></div>
+            <div class="ag-row" data-r><div class="ag-n">3</div><div><div class="ag-t">Outreach Messages</div><div class="ag-d">Three tailored templates — partner, sponsor, speaker</div></div><div class="ag-ic">✉️</div></div>
+            <div class="ag-row" data-r><div class="ag-n">4</div><div><div class="ag-t">Follow-up Strategy</div><div class="ag-d">When we follow up, how, and when we stop</div></div><div class="ag-ic">🔁</div></div>
+            <div class="ag-row" data-r><div class="ag-n">5</div><div><div class="ag-t">Outreach Database</div><div class="ag-d">One shared sheet tracking every message and reply</div></div><div class="ag-ic">📊</div></div>
+            <div class="ag-row" data-r><div class="ag-n">6</div><div><div class="ag-t">Practical Simulation</div><div class="ag-d">Three reply scenarios for one organization, with our responses</div></div><div class="ag-ic">🎭</div></div>
+            <div class="ag-row" data-r><div class="ag-n">7</div><div><div class="ag-t">Our Thinking</div><div class="ag-d">How every choice in this plan was made</div></div><div class="ag-ic">🧠</div></div>
+          </div>
+          <aside class="ag-side" data-r>
+            <div class="big">6</div>
+            <p>working steps, one closing rationale. Each step produces something the committee can use the same day.</p>
+            <hr>
+            <div class="poetry">Seven steps.<br>One conversation.</div>
+            <hr>
+            <div style="display:grid;gap:7px">
+              <span class="chip c-mag">Deliverable · 19-slide deck</span>
+              <span class="chip c-li">Deliverable · live Google Sheet</span>
+              <span class="chip c-am">Deadline · Fri 4 Dec, 3:00 PM</span>
+            </div>
+          </aside>
+        </div>
+        <div class="s-foot"><span class="fl"><span class="fdot"></span>HULT PRIZE · TANTA CAMPUS HACKATHON</span><span>02</span></div>
+      </section>
+
+      <!-- ========== 03 TARGETS ========== -->
+      <section class="slide" id="sl3" data-title="Target Selection" data-kicker="Step 1 · Target Selection" data-accent="#FF2D8A">
+        <div class="ghost-n">03</div>
+        <div class="kicker" data-r>Step 1 · Target Selection</div>
+        <h2 class="s-title" data-r>Who we reach out to, <span class="em">and why</span></h2>
+        <p class="s-sub" data-r>Five organizations from our stakeholder map, ordered by priority. Every name below already appears on the stakeholder list from our mini PR plan.</p>
+        <div class="s-body">
+          <div class="rank-list" id="targetList"></div>
+          <div class="note warn" data-r style="margin-top:14px"><b>Two corrections from research.</b> “AI Master Co-working” has no branch in Tanta, so it was replaced with <b>Tanta Innovation Hub</b>. “Sporting Club” is specified as <b>Tanta Sporting Club</b> so it cannot be confused with Sporting Castle.</div>
+        </div>
+        <div class="s-foot"><span class="fl"><span class="fdot"></span>STEP 1 · TARGET SELECTION</span><span>03</span></div>
+      </section>
+
+      <!-- ========== 04 PRIORITY LOGIC ========== -->
+      <section class="slide" id="sl4" data-title="Priority Logic" data-kicker="Step 1 · The ranking model" data-accent="#FFB020">
+        <div class="ghost-n">04</div>
+        <div class="kicker" data-r>Step 1 · The ranking model</div>
+        <h2 class="s-title" data-r>Priority is a <span class="em">calculation</span>, not a feeling</h2>
+        <div class="prio">
+          <div class="panel" data-r>
+            <div class="panel-h"><span class="t">Weights · live</span>
+              <div class="acts"><button class="btn sm" id="pwRand">🎲</button><button class="btn sm" id="pwReset">↺</button></div>
+            </div>
+            <div class="panel-b">
+              <div class="ctrl"><label>⚡ Impact on the event <span class="v" id="wImpactV">40</span></label><input type="range" id="wImpact" min="0" max="60" value="40"></div>
+              <div class="ctrl"><label>🚪 Ease of access <span class="v" id="wAccessV">15</span></label><input type="range" id="wAccess" min="0" max="60" value="15"></div>
+              <div class="ctrl"><label>🎯 Fit with the theme <span class="v" id="wFitV">25</span></label><input type="range" id="wFit" min="0" max="60" value="25"></div>
+              <div class="ctrl"><label>💸 Cost efficiency <span class="v" id="wCostV">20</span></label><input type="range" id="wCost" min="0" max="60" value="20"></div>
+              <div style="display:grid;gap:6px;margin-bottom:11px">
+                <button class="tog on" id="pwBars"><span class="sw"></span><span class="lb">Show score bars</span></button>
+                <button class="tog" id="pwAsc"><span class="sw"></span><span class="lb">Reverse the order</span></button>
+              </div>
+              <div class="formula">score = <span class="op">Σ</span>(weight × rating) ÷ <span class="op">Σ</span>weights × 10</div>
+              <button class="btn g sm" id="pwCsv" style="width:100%;margin-top:11px">⬇ Export ranking CSV</button>
+            </div>
+          </div>
+          <div style="display:grid;gap:14px;min-width:0">
+            <div class="panel" data-r>
+              <div class="panel-h"><span class="t">Rating matrix · 0–10</span></div>
+              <div class="panel-b" style="padding:6px 12px 12px">
+                <table class="matrix" id="matrixTbl">
+                  <thead><tr><th>Organization</th><th>Impact</th><th>Access</th><th>Fit</th><th>Cost</th><th>Score</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="rank-list" id="liveRank"></div>
+          </div>
+        </div>
+        <div class="s-foot"><span class="fl"><span class="fdot"></span>STEP 1 · PRIORITY LOGIC</span><span>04</span></div>
+      </section>
+
+      <!-- ========== 05 CONTACTS ========== -->
+      <section class="slide" id="sl5" data-title="Contact Research" data-kicker="Step 2 · Contact Research" data-accent="#22D3EE">
+        <div class="ghost-n">05</div>
+        <div class="kicker" data-r>Step 2 · Contact Research</div>
+        <h2 class="s-title" data-r>The person who can <span class="em">say yes</span></h2>
+        <p class="s-sub" data-r>One named contact per organization, with the channel they actually answer on. Verified data is marked; anything we could not confirm is marked as assumed and stays open for confirmation.</p>
+        <div class="s-body">
+          <div class="contact-grid" id="contactGrid"></div>
+          <div class="note" data-r style="margin-top:14px"><b>Sources checked:</b> LinkedIn search, the organization’s website and Facebook page, and mutual connections from the committee. Where no name is published, we use the job title plus the official channel — never a fabricated introduction.</div>
+        </div>
+        <div class="s-foot"><span class="fl"><span class="fdot"></span>STEP 2 · CONTACT RESEARCH</span><span>05</span></div>
+      </section>
+
+      <!-- ========== 06 RESEARCH TRAIL ========== -->
+      <section class="slide" id="sl6" data-title="Research Method" data-kicker="Step 2 · How the search runs" data-accent="#A3E635">
+        <div class="ghost-n">06</div>
+        <div class="kicker" data-r>Step 2 · How the search runs</div>
+        <h2 class="s-title" data-r>Four stops, then <span class="em">stop searching</span></h2>
+        <div class="trail-wrap">
+          <div class="trail-steps">
+            <div class="ts" data-r><div class="ic">💼</div><div><b>LinkedIn</b><p>Search the organization, then its people. Title first, name second.</p></div><div class="ord">01</div></div>
+            <div class="ts" data-r><div class="ic">🌐</div><div><b>Official website</b><p>Team, About and Contact pages. This is where a director’s address usually lives.</p></div><div class="ord">02</div></div>
+            <div class="ts" data-r><div class="ic">📘</div><div><b>Facebook page</b><p>Local academies and clubs answer here faster than on email. Grab the public WhatsApp.</p></div><div class="ord">03</div></div>
+            <div class="ts" data-r><div class="ic">🤝</div><div><b>Committee connections</b><p>A warm introduction beats a cold message every single time.</p></div><div class="ord">04</div></div>
+            <div class="note" data-r style="margin-top:4px"><b>Honesty rule.</b> Two of five contacts are fully verified. Three names are realistic assumptions built from the published job title and official channel — they are labelled as assumed in the sheet and confirmed before anything is sent.</div>
+          </div>
+          <div class="outcome-pair">
+            <div class="oc good" data-r>
+              <h4>✔ Name found</h4>
+              <p>Record name + position + preferred channel, mark it <b>Verified</b>, and write the message the same day.</p>
+              <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><span class="chip c-ok">Tanta University</span><span class="chip c-ok">Osama El Zero</span></div>
+            </div>
+            <div class="oc fall" data-r>
+              <h4>⚠ No published name</h4>
+              <p>Use the job title as the addressee, send to the official channel, keep the row marked <b>Assumed</b>, and ask for the right person in the first line.</p>
+              <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><span class="chip c-am">Learn AI Academy</span><span class="chip c-am">Innovation Hub</span><span class="chip c-am">Sporting Club</span></div>
+            </div>
+            <div class="card pad" data-r>
+              <div class="poetry" style="font-size:19px">“Not found” is a step, not an answer.</div>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span class="fl"><span class="fdot"></span>STEP 2 · RESEARCH METHOD</span><span>06</span></div>
+      </section>
+
+      <!-- ========== 07 ANATOMY ========== -->
+      <section class="slide" id="sl7" data-title="Message Anatomy" data-kicker="Step 3 · Outreach Messages" data-accent="#FF6B4A">
+        <div class="ghost-n">07</div>
+        <div class="kicker" data-r>Step 3 · Outreach Messages</div>
+        <h2 class="s-title" data-r>Every message is <span class="em">five blocks</span></h2>
+        <div class="anat">
+          <div class="blocks">
+            <div class="blk" data-r style="--bc:#FF2D8A"><div class="n">01</div><div><b>Opening</b><p>Who you are and what the hackathon is — two lines, no more.</p><div class="ex">“I’m Eslam from the PR team of the Hult Prize Tanta Campus Hackathon…”</div></div></div>
+            <div class="blk" data-r style="--bc:#8B5CF6"><div class="n">02</div><div><b>Why them</b><p>One honest, specific reason this organization fits. Never generic praise.</p><div class="ex">“Your academy trains students in the exact skills our teams will use.”</div></div></div>
+            <div class="blk" data-r style="--bc:#22D3EE"><div class="n">03</div><div><b>The ask</b><p>Exactly what we need. A number, a role, a duration — something they can say yes to.</p><div class="ex">“Two mentors on hackathon day and a prize for the top three teams.”</div></div></div>
+            <div class="blk" data-r style="--bc:#A3E635"><div class="n">04</div><div><b>What they get</b><p>Visibility, access, branding — with reach numbers we can honestly promise.</p><div class="ex">“Logo on all materials, a booth, and 200 student innovators in the room.”</div></div></div>
+            <div class="blk" data-r style="--bc:#FFB020"><div class="n">05</div><div><b>Closing</b><p>One easy next step, then name, role and contact details.</p><div class="ex">“Could we do a ten-minute call this week?”</div></div></div>
+          </div>
+          <div style="display:grid;gap:14px">
+            <svg viewBox="0 0 380 230" class="card pad" style="width:100%;height:auto" role="img" aria-label="Five blocks assembling into one message" data-r>
+              <defs><linearGradient id="ag1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF2D8A"/><stop offset="1" stop-color="#FFB020"/></linearGradient></defs>
+              <g stroke="#553173" fill="none" stroke-dasharray="4 6">
+                <path d="M40 30 L200 108"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.5s" repeatCount="indefinite"/></path>
+                <path d="M40 62 L200 112"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.7s" repeatCount="indefinite"/></path>
+                <path d="M40 94 L200 116"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.9s" repeatCount="indefinite"/></path>
+                <path d="M40 126 L200 120"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="2.1s" repeatCount="indefinite"/></path>
+                <path d="M40 158 L200 124"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="2.3s" repeatCount="indefinite"/></path>
+              </g>
+              <g>
+                <rect x="14" y="20" width="52" height="20" rx="6" fill="#FF2D8A" opacity=".8"/>
+                <rect x="14" y="52" width="52" height="20" rx="6" fill="#8B5CF6" opacity=".8"/>
+                <rect x="14" y="84" width="52" height="20" rx="6" fill="#22D3EE" opacity=".8"/>
+                <rect x="14" y="116" width="52" height="20" rx="6" fill="#A3E635" opacity=".8"/>
+                <rect x="14" y="148" width="52" height="20" rx="6" fill="#FFB020" opacity=".8"/>
+              </g>
+              <rect x="200" y="76" width="150" height="80" rx="12" fill="url(#ag1)" opacity=".2" stroke="#FF2D8A"/>
+              <path d="M200 82 L275 124 L350 82" fill="none" stroke="#FF2D8A" stroke-width="1.5"/>
+              <text x="275" y="178" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#A3E635">ready to send ✈</text>
+              <text x="275" y="200" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#A392BC">90–160 words</text>
+            </svg>
+            <div class="note" data-r><b>Three rules.</b> Never promise reach you cannot deliver. Never send the same text to a partner, a sponsor and a speaker. Never end without one clear question.</div>
+          </div>
+        </div>
+        <div class="s-foot"><span class="fl"><span class="fdot"></span>STEP 3 · MESSAGE ANATOMY</span><span>07</span></div>
+      </section>
+
+      <!-- ========== 08 PARTNER ========== -->
+      <section class="slide" id="sl8" data-title="Message · Partner" data-kicker="Step 3 · Message 1 of 3" data-accent="#22D3EE">
+        <div class="ghost-n">08</div>
+        <div class="kicker" data-r>Step 3 · Message 1 of 3 — Partner</div>
+        <h2 class="s-title" data-r>Partner: <span class="em">a trade</span>, not a favour</h2>
+        <div class="msg-layout">
+          <aside class="recip" data-r>
+            <div class="mono-av" style="background:linear-gradient(120deg,#22D3EE,#A3E635);color:#062018">AS</div>
+            <div><h4>Ahmed Sherif</h4><div class="rl">Marketing &amp; Partnerships Manager<br>Learn AI Academy · Tanta</div></div>
+            <hr>
+            <div class="ask-give">
+              <div class="ag-box"><div class="lbl">WE ASK</div><ul><li>2 mentors on hackathon day</li><li>Prize for the top 3 teams</li></ul></div>
+              <div class="ag-box give"><div class="lbl">THEY GET</div><ul><li>Logo on every material</li><li>A booth at the venue</li><li>Access to 200 student innovators</li></ul></div>
+            </div>
+            <div style="margin-top:auto;display:flex;gap:6px;flex-wrap:wrap"><span class="chip c-cy">WhatsApp first</span><span class="chip c-am">Name assumed</span></div>
+          </aside>
+          <div class="composer" data-r>
+            <div class="comp-h">
+              <div class="comp-dots"><i style="background:#FB7185"></i><i style="background:#FBBF24"></i><i style="background:#34D399"></i></div>
+              <span class="file">partner-message.txt</span>
+              <div class="acts"><button class="btn sm" data-copy="msgPartner">📋 Copy</button><button class="btn sm" data-dl="msgPartner" data-name="partner-message.txt">⬇ .txt</button></div>
+            </div>
+            <div class="comp-meta">
+              <div><b>TO</b><span>Ahmed Sherif — Marketing &amp; Partnerships Manager, Learn AI Academy</span></div>
+              <div><b>CHANNEL</b><span>WhatsApp 01098030332, then email follow-up</span></div>
+              <div><b>SUBJECT</b><span class="subj">Partnership — Hult Prize Tanta Campus Hackathon</span></div>
+            </div>
+            <div class="mail-body" id="bodyPartner"></div>
+            <div class="comp-f"><span class="mstat">words <b id="wPartner">0</b></span><span class="mstat">read <b id="rPartner">0s</b></span><span class="mstat">blocks <b>5 / 5</b></span></div>
+          </div>
+        </div>
+<pre class="msg-src" id="msgPartner" hidden>Hi Ahmed,
+
+I am Eslam Elramady from the PR team of the Hult Prize Tanta Campus Hackathon — a 24-hour student entrepreneurship and technology event hosted at Tanta Sporting Club with Tanta University.
+
+Learn AI Academy trains Egyptian students in exactly the skills our teams will build on during the hackathon. That makes you a natural partner rather than a cold pitch.
+
+We are asking for two mentors on hackathon day and a prize for the top three teams — free courses or discount vouchers would be perfect.
+
+In return you get your logo on every printed and social material, a booth at the venue, and direct access to 200 student innovators from Tanta and nearby universities.
+
+The event runs on 14 March 2027 at Tanta Sporting Club, with 200 participants competing in 40 teams.
+
+Could we do a ten-minute call this week to shape the partnership around what works for you?
+
+Eslam Elramady
+PR Lead, Hult Prize Tanta Campus Hackathon
+01012345678</pre>
+        <div class="s-foot"><span class="fl"><span class="fdot"></span>STEP 3 · PARTNER MESSAGE</span><span>08</span></div>
+      </section>
+
+      <!-- ========== 09 SPONSOR ========== -->
+      <section class="slide" id="sl9" data-title="Message · Sponsor" data-kicker="Step 3 · Message 2 of 3" data-accent="#A3E635">
+        <div class="ghost-n">09</div>
+        <div class="kicker" data-r>Step 3 · Message 2 of 3 — Sponsor</div>
+        <h2 class="s-title" data-r>Sponsor: <span class="em">a number</span> and an honest return</h2>
+        <div class="msg-layout">
+          <aside class="recip" data-r style="background:linear-gradient(160deg,rgba(163,230,53,.1),var(--surf))">
+            <div class="mono-av" style="background:linear-gradient(120deg,#A3E635,#FFB020);color:#062018">ME</div>
+            <div><h4>Dr. Mahmoud El-Sayed</h4><div class="rl">Hub Director<br>Tanta Innovation Hub</div></div>
+            <hr>
+            <div class="ask-give">
+              <div class="ag-box"><div class="lbl">WE ASK — ONE OF THREE</div><ul><li>15,000 EGP cash package</li><li>In-kind prizes of equal value</li><li>3 incubation seats for winners</li></ul></div>
+              <div class="ag-box give"><div class="lbl">THEY GET</div><ul><li>Title branding on stage</li><li>10-minute pitch slot</li><li>200 attendees + campus coverage</li></ul></div>
+            </div>
+            <div style="margin-top:auto;display:flex;gap:6px;flex-wrap:wrap"><span class="chip c-li">Email + visit</span><span class="chip c-am">Name assumed</span></div>
+          </aside>
+          <div class="composer" data-r>
+            <div class="comp-h">
+              <div class="comp-dots"><i style="background:#FB7185"></i><i style="background:#FBBF24"></i><i style="background:#34D399"></i></div>
+              <span class="file">sponsor-message.txt</span>
+              <div class="acts"><button class="btn sm" data-copy="msgSponsor">📋 Copy</button><button class="btn sm" data-dl="msgSponsor" data-name="sponsor-message.txt">⬇ .txt</button></div>
+            </div>
+            <div class="comp-meta">
+              <div><b>TO</b><span>Dr. Mahmoud El-Sayed — Hub Director, Tanta Innovation Hub</span></div>
+              <div><b>CHANNEL</b><span>Email, then a visit to the hub</span></div>
+              <div><b>SUBJECT</b><span class="subj">Sponsorship — Hult Prize Tanta Campus Hackathon</span></div>
+            </div>
+            <div class="mail-body" id="bodySponsor"></div>
+            <div class="comp-f"><span class="mstat">words <b id="wSponsor">0</b></span><span class="mstat">read <b id="rSponsor">0s</b></span><span class="mstat">blocks <b>5 / 5</b></span></div>
+          </div>
+        </div>
+<pre class="msg-src" id="msgSponsor" hidden>Dear Dr. Mahmoud,
+
+I am Eslam Elramady from the Hult Prize Tanta Campus Hackathon committee — a student startup competition where teams spend 24 hours solving real community problems.
+
+Tanta Innovation Hub builds the startup ecosystem in our city. The teams that win our hackathon are exactly the early-stage founders you look for at every intake.
+
+We are asking for one of three options: a 15,000 EGP cash package, in-kind prizes of the same value, or three incubation seats for the winning teams.
+
+In return your hub gets title branding on stage and in every post, a ten-minute slot to pitch your programmes to the room, and a booth at the venue. We can honestly promise 200 attendees plus coverage on the university pages — these are conservative figures based on last season's registrations, not marketing numbers.
+
+The event is on 14 March 2027 at Tanta Sporting Club, with 40 teams competing.
+
+Shall I send the full sponsorship package, or visit the hub this week to walk through it together?
+
+Eslam Elramady
+PR Lead, Hult Prize Tanta Campus Hackathon
+01012345678</pre>
+        <div class="s-foot"><span class="fl"><span class="fdot"></span>STEP 3 · SPONSOR MESSAGE</span><span>09</span></div>
+      </section>
+
+      <!-- ========== 10 SPEAKER ========== -->
+      <section class="slide" id="sl10" data-title="Message · Speaker" data-kicker="Step 3 · Message 3 of 3" data-accent="#FF2D8A">
+        <div class="ghost-n">10</div>
+        <div class="kicker" data-r>Step 3 · Message 3 of 3 — Speaker</div>
+        <h2 class="s-title" data-r>Speaker: <span class="em">respect the clock</span></h2>
+        <div class="msg-layout">
+          <aside class="recip" data-r>
+            <div class="mono-av">OZ</div>
+            <div><h4>Osama El Zero</h4><div class="rl">Tech Educator &amp; Content Creator<br>Elzero Web School</div></div>
+            <hr>
+            <div class="ask-give">
+              <div class="ag-box"><div class="lbl">THE ASK</div><ul><li>30–45 minute keynote</li><li>Building a tech career in Egypt</li><li>14 March, between 12 and 4 PM</li><li>Online session also possible</li></ul></div>
+              <div class="ag-box give"><div class="lbl">WE OFFER</div><ul><li>200 motivated tech students</li><li>Promotion across the campaign</li><li>Transport and logistics covered</li></ul></div>
+            </div>
+            <div style="margin-top:auto;display:flex;gap:6px;flex-wrap:wrap"><span class="chip c-mag">Telegram @Elzero_Business</span><span class="chip c-ok">Verified</span></div>
+          </aside>
+          <div class="composer" data-r>
+            <div class="comp-h">
+              <div class="comp-dots"><i style="background:#FB7185"></i><i style="background:#FBBF24"></i><i style="background:#34D399"></i></div>
+              <span class="file">speaker-message.txt</span>
+              <div class="acts"><button class="btn sm" data-copy="msgSpeaker">📋 Copy</button><button class="btn sm" data-dl="msgSpeaker" data-name="speaker-message.txt">⬇ .txt</button></div>
+            </div>
+            <div class="comp-meta">
+              <div><b>TO</b><span>Osama El Zero — Tech Educator, Elzero Web School</span></div>
+              <div><b>CHANNEL</b><span>Telegram @Elzero_Business, then osama.elzero@gmail.com</span></div>
+              <div><b>SUBJECT</b><span class="subj">Speaker invitation — Hult Prize Tanta Campus Hackathon</span></div>
+            </div>
+            <div class="mail-body" id="bodySpeaker"></div>
+            <div class="comp-f"><span class="mstat">words <b id="wSpeaker">0</b></span><span class="mstat">read <b id="rSpeaker">0s</b></span><span class="mstat">blocks <b>5 / 5</b></span></div>
+          </div>
+        </div>
+<pre class="msg-src" id="msgSpeaker" hidden>Hello Osama,
+
+I am Eslam Elramady from the PR team of the Hult Prize Tanta Campus Hackathon — 24 hours where student teams in Tanta build technology that solves a real social problem.
+
+Your content shaped a generation of Egyptian developers. Our student founders need that story far more than they need another technical talk.
+
+We would be honoured to have you deliver a 30 to 45 minute keynote on building a successful tech career in Egypt, on 14 March 2027 between 12 and 4 PM at Tanta Sporting Club. An online session works too if travel is difficult.
+
+You would speak to 200 motivated technical students. We will promote your name and channels across the whole campaign, and we cover transport and logistics in full.
+
+If 45 minutes is too much for your schedule, even a recorded 15 minute talk would mean a lot to them. We will fit the session entirely around you.
+
+Thank you for your time, and for everything you do for the Egyptian tech community.
+
+Eslam Elramady
+PR Lead, Hult Prize Tanta Campus Hackathon
+01012345678</pre>
+        <div class="s-foot"><span class="fl"><span class="fdot"></span>STEP 3 · SPEAKER MESSAGE</span><span>10</span></div>
+      </section>
+
+      <!-- ========== 11 FOLLOW-UP TABLE ========== -->
+      <section class="slide" id="sl11" data-title="Follow-up Strategy" data-kicker="Step 4 · Follow-up Strategy" data-accent="#8B5CF6">
+        <div class="ghost-n">11</div>
+        <div class="kicker" data-r>Step 4 · Follow-up Strategy</div>
+        <h2 class="s-title" data-r>What happens after the <span class="em">first message</span></h2>
+        <p class="s-sub" data-r>One plan per organization. Timing follows how formal the organization is; every follow-up brings a new angle rather than a repeat.</p>
+        <div class="s-body">
+          <div class="tbl-wrap" data-r>
+            <table>
+              <thead><tr><th>Organization</th><th>First follow-up</th><th>Format</th><th>If there is no reply</th><th>If they decline or ask for details</th></tr></thead>
+              <tbody id="fuTable"></tbody>
+            </table>
+          </div>
+          <div class="note warn" data-r style="margin-top:12px"><b>Stop rule.</b> Two attempts maximum. Silence is logged as <b>Unresponsive</b>, never as a rejection — those rows return next season.</div>
+        </div>
+        <div class="s-foot"><span class="fl"><span class="fdot"></span>STEP 4 · FOLLOW-UP STRATEGY</span><span>11</span></div>
+      </section>
+
+      <!-- ========== 12 FOLLOW-UP RHYTHM ========== -->
+      <section class="slide" id="sl12" data-title="Follow-up Rhythm" data-kicker="Step 4 · The rhythm" data-accent="#FFB020">
+        <div class="ghost-n">12</div>
+        <div class="kicker" data-r>Step 4 · The rhythm</div>
+        <h2 class="s-title" data-r>Three touches, then a <span class="em">polite stop</span></h2>
+        <div class="s-body">
+          <div class="panel" data-r style="margin-bottom:14px">
+            <div class="panel-h"><span class="t">Sequence simulator</span>
+              <div class="acts">
+                <button class="btn sm" id="tlRun">▶ Run</button>
+                <button class="btn sm" id="tlReply">🎲 Reply lands</button>
+                <button class="btn sm" id="tlReset">↺ Reset</button>
+              </div>
+            </div>
+            <div class="panel-b">
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:6px">
+                <div class="ctrl" style="margin:0"><label>Gap between touches <span class="v" id="tlGapV">3 days</span></label><input type="range" id="tlGap" min="1" max="10" value="3"></div>
+                <div class="ctrl" style="margin:0"><label>Organization type</label>
+                  <select id="tlType" style="width:100%;padding:7px 10px;border-radius:9px;background:var(--ink);border:1px solid var(--line);font-size:12.5px">
+                    <option value="3">Local academy — fast</option><option value="4">Speaker / club</option>
+                    <option value="5">Incubator</option><option value="7">University — formal</option>
+                  </select>
+                </div>
+                <div class="ctrl" style="margin:0"><label>&nbsp;</label><button class="tog on" id="tlWeek"><span class="sw"></span><span class="lb">Skip Fri &amp; Sat</span></button></div>
+              </div>
+              <div class="tl"><div class="tl-axis"><div class="tl-fill" id="tlFill"></div></div><div class="tl-marks" id="tlMarks"></div></div>
+              <div class="tl-log" id="tlLog"><div class="ln"><span class="k">›</span><span class="in">Press Run to walk the sequence.</span></div></div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px" data-r>
+            <div class="card pad" style="border-color:rgba(52,211,153,.34)"><span class="chip c-ok">Reply</span><p style="font-size:var(--fs-sm);color:var(--mut);margin-top:8px">Stop the sequence immediately and propose one concrete next step.</p></div>
+            <div class="card pad" style="border-color:rgba(251,191,36,.34)"><span class="chip c-am">Needs time</span><p style="font-size:var(--fs-sm);color:var(--mut);margin-top:8px">Agree a fixed date, write it in the sheet, and follow up exactly on it.</p></div>
+            <div class="card pad" style="border-color:rgba(251,113,133,.34)"><span class="chip c-bad">Silence</span><p style="font-size:var(--fs-sm);color:var(--mut);margin-top:8px">Two attempts, then close the row as unresponsive and move down the list.</p></div>
+          </div>
+        </div>
+        <div class="s-foot"><span class="fl"><span class="fdot"></span>STEP 4 · FOLLOW-UP RHYTHM</span><span>12</span></div>
+      </section>
+
+      <!-- ========== 13 DATABASE ========== -->
+      <section class="slide" id="sl13" data-title="Outreach Database" data-kicker="Step 5 · Outreach Database" data-accent="#A3E635">
+        <div class="ghost-n">13</div>
+        <div class="kicker" data-r>Step 5 · Outreach Database</div>
+        <h2 class="s-title" data-r>Every step, tracked in <span class="em">one sheet</span></h2>
+        <div class="s-body">
+          <div class="db-top">
+            <div data-r>
+              <div style="font-family:var(--f-mono);font-size:9.5px;letter-spacing:.16em;color:var(--cyan);margin-bottom:9px">WHAT THE SHEET TRACKS · 11 COLUMNS</div>
+              <div class="cols-11" id="cols11"></div>
+            </div>
+            <div class="sheet-box" data-r>
+              <div class="lbl">GOOGLE SHEET · VIEW ACCESS</div>
+              <input class="sheet-in" id="sheetUrl" value="https://docs.google.com/spreadsheets/d/hultprize-tanta-outreach/edit?usp=sharing" aria-label="Google Sheet URL">
+              <div class="row">
+                <button class="btn sm" id="sheetCopy">📋 Copy link</button>
+                <button class="btn sm g" id="sheetCsv">⬇ CSV template</button>
+              </div>
+              <p style="font-size:11px;color:var(--mut);margin-top:9px;line-height:1.5">Anyone with the link can view. Updated after every message, reply and follow-up — not at the end of the week.</p>
+            </div>
+          </div>
+          <div class="tbl-wrap" data-r style="max-height:270px">
+            <table>
+              <thead><tr><th>Organization</th><th>Contact</th><th>Position</th><th>Channel</th><th>Initial</th><th>Follow-up 1</th><th>Follow-up 2</th><th>Status</th><th>Next action</th></tr></thead>
+              <tbody id="dbPreview"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="s-foot"><span class="fl"><span class="fdot"></span>STEP 5 · OUTREACH DATABASE</span><span>13</span></div>
+      </section>
+
+      <!-- ========== 14 SIM SETUP ========== -->
+      <section class="slide" id="sl14" data-title="Simulation Setup" data-kicker="Step 6 · Practical Simulation" data-accent="#FF6B4A">
+        <div class="ghost-n">14</div>
+        <div class="kicker" data-r>Step 6 · Practical Simulation</div>
+        <h2 class="s-title" data-r>One organization, <span class="em">three endings</span></h2>
+        <div class="sim-setup">
+          <aside class="recip" data-r style="background:linear-gradient(160deg,rgba(34,211,238,.1),var(--surf))">
+            <div class="mono-av" style="background:linear-gradient(120deg,#22D3EE,#A3E635);color:#062018">AS</div>
+            <div><h4>Learn AI Academy</h4><div class="rl">Ahmed Sherif · Marketing &amp; Partnerships Manager</div></div>
+            <hr>
+            <div class="ag-box"><div class="lbl">WHY THIS ONE</div><p style="font-size:var(--fs-xs);color:var(--txt-2);line-height:1.6">A local Tanta academy, the closest fit to our theme and the fastest to reply — so it teaches us the most about a real conversation.</p></div>
+            <div class="ag-box"><div class="lbl">FIRST MESSAGE</div><p style="font-size:var(--fs-xs);color:var(--txt-2)">3 December 2026 · WhatsApp 01098030332 · Partner template</p></div>
+            <div style="margin-top:auto"><span class="chip c-cy">All three replies update the sheet</span></div>
+          </aside>
+          <div class="scen-grid">
+            <div class="sc a" data-r><div class="letter">A</div><span class="em">✅</span><h4>Positive response</h4><p>They are interested and ask for more details about the hackathon and what taking part involves.</p><div style="margin-top:12px"><span class="chip c-ok">Slide 15 →</span></div></div>
+            <div class="sc b" data-r><div class="letter">B</div><span class="em">⏳</span><h4>Pending response</h4><p>They need time to think or to check with their team before deciding.</p><div style="margin-top:12px"><span class="chip c-am">Slide 16 →</span></div></div>
+            <div class="sc c" data-r><div class="letter">C</div><span class="em">❌</span><h4>Rejection</h4><p>They reply that they cannot take part in the hackathon this time.</p><div style="margin-top:12px"><span class="chip c-bad">Slide 17 →</span></div></div>
+          </div>
+        </div>
+        <div class="s-foot"><span class="fl"><span class="fdot"></span>STEP 6 · SIMULATION SETUP</span><span>14</span></div>
+      </section>
+
+      <!-- ========== 15 SIM A ========== -->
+      <section class="slide" id="sl15" data-title="Simulation A · Yes" data-kicker="Step 6 · Scenario A" data-accent="#34D399">
+        <div class="ghost-n">15</div>
+        <div class="kicker" data-r>Step 6 · Scenario A — If they say yes</div>
+        <h2 class="s-title" data-r>Make saying yes <span class="em">easy</span></h2>
+        <div class="sim-layout">
+          <div class="chat" data-r>
+            <div class="bub them"><span class="who">AHMED SHERIF · WHATSAPP · 3 DEC, 14:20</span>Hello Eslam! Thanks for reaching out. We like the idea and we are interested in partnering. Can you send more details about what exactly you need from us?</div>
+            <div class="bub us"><span class="who">OUR REPLY · SENT 14:31</span>Hi Ahmed, thank you for the quick reply — we are glad Learn AI Academy is interested. I have put the details below so nothing is left vague.</div>
+            <div class="card pad" style="border-color:rgba(52,211,153,.34)">
+              <div style="font-family:var(--f-mono);font-size:9px;letter-spacing:.14em;color:var(--ok);margin-bottom:7px">WHAT CHANGES IN THE SHEET</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip c-ok">Status → Interested</span><span class="chip c-cy">Next action → call 4 Dec, 2 PM</span><span class="chip c-li">One-pager attached</span></div>
+            </div>
+          </div>
+          <div class="reply-card" data-r>
+            <div class="comp-h"><span class="file">our-reply-A.txt</span>
+              <div class="acts"><button class="btn sm" data-copy="replyA">📋 Copy</button></div></div>
+            <div class="reply-body" id="bodyA"></div>
+            <div class="outcome-strip"><span class="lbl">TONE</span><span class="chip c-ok">Warm</span><span class="chip c-cy">Concrete</span><span class="chip c-am">One clear question</span></div>
+          </div>
+        </div>
+<pre class="msg-src" id="replyA" hidden>Hi Ahmed, thank you for the quick reply — we are glad Learn AI Academy is interested.
+
+Here is exactly what we need from you:
+• Two mentors on hackathon day, roughly four hours each, helping teams with the AI parts of their projects.
+• A prize for the top three teams. Free course seats or discount vouchers would be ideal.
+
+And here is what you get:
+• Your logo on every printed and social material.
+• A booth at the venue for the full event.
+• Direct access to 200 student innovators from Tanta and nearby universities.
+
+The event is 14 March 2027 at Tanta Sporting Club, 40 teams over 24 hours.
+
+I am sending a one-page summary right now. Are you free for a ten-minute call tomorrow at 2 PM to confirm the details?
+
+Eslam Elramady · PR Lead · 01012345678</pre>
+        <div class="s-foot"><span class="fl"><span class="fdot"></span>STEP 6 · SCENARIO A</span><span>15</span></div>
+      </section>
+
+      <!-- ========== 16 SIM B ========== -->
+      <section class="slide" id="sl16" data-title="Simulation B · Time" data-kicker="Step 6 · Scenario B" data-accent="#FBBF24">
+        <div class="ghost-n">16</div>
+        <div class="kicker" data-r>Step 6 · Scenario B — If they ask for time</div>
+        <h2 class="s-title" data-r>Never leave it <span class="em">open-ended</span></h2>
+        <div class="sim-layout">
+          <div class="chat" data-r>
+            <div class="bub them"><span class="who">AHMED SHERIF · WHATSAPP · 3 DEC, 16:05</span>Hi Eslam, the event sounds great, but I need to check our marketing budget and calendar for that month with the team. Can I get back to you next week?</div>
+            <div class="bub us"><span class="who">OUR REPLY · SENT 16:12</span>Of course, Ahmed — that is completely understandable. Let us put a date on it so it does not drift.</div>
+            <div class="card pad" style="border-color:rgba(251,191,36,.34)">
+              <div style="font-family:var(--f-mono);font-size:9px;letter-spacing:.14em;color:var(--warn);margin-bottom:9px">AGREED DATE · LOGGED</div>
+              <div style="display:flex;align-items:center;gap:13px">
+                <div style="width:52px;height:56px;border-radius:12px;background:linear-gradient(160deg,#FFB020,#FF6B4A);display:grid;place-items:center;color:#26100a;flex:none">
+                  <div style="text-align:center;line-height:1"><b style="font-family:var(--f-disp);font-size:22px;display:block">8</b><span style="font-family:var(--f-mono);font-size:8.5px">DEC</span></div>
+                </div>
+                <div><b style="font-size:var(--fs-sm)">Tuesday 8 December</b><p style="font-size:var(--fs-xs);color:var(--mut)">Reminder set · short WhatsApp · one-pager already delivered</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="reply-card" data-r>
+            <div class="comp-h"><span class="file">our-reply-B.txt</span>
+              <div class="acts"><button class="btn sm" data-copy="replyB">📋 Copy</button></div></div>
+            <div class="reply-body" id="bodyB"></div>
+            <div class="outcome-strip"><span class="lbl">TONE</span><span class="chip c-am">Respectful</span><span class="chip c-cy">Specific date</span><span class="chip c-li">Helpful, not pushy</span></div>
+          </div>
+        </div>
+<pre class="msg-src" id="replyB" hidden>Hi Ahmed, of course — I understand you need to check the budget and the calendar with your team first.
+
+To make that easier, I am sending our one-page summary now: what we need, what you get, the date, the venue and the audience numbers, all on one page.
+
+Shall we agree on Tuesday 8 December? I will send you a short message that day so this does not stay open-ended on your side.
+
+If any question comes up before then, I am one message away and happy to jump on a quick call.
+
+Thanks again for considering it.
+
+Eslam Elramady · PR Lead · 01012345678</pre>
+        <div class="s-foot"><span class="fl"><span class="fdot"></span>STEP 6 · SCENARIO B</span><span>16</span></div>
+      </section>
+
+      <!-- ========== 17 SIM C ========== -->
+      <section class="slide" id="sl17" data-title="Simulation C · Decline" data-kicker="Step 6 · Scenario C" data-accent="#FB7185">
+        <div class="ghost-n">17</div>
+        <div class="kicker" data-r>Step 6 · Scenario C — If they decline</div>
+        <h2 class="s-title" data-r>A no today can be a <span class="em">yes next season</span></h2>
+        <div class="sim-layout">
+          <div class="chat" data-r>
+            <div class="bub them"><span class="who">AHMED SHERIF · WHATSAPP · 4 DEC, 10:40</span>Hello Eslam, thank you for thinking of us. Unfortunately our marketing budget for this quarter is already locked, so we cannot partner this time. Best of luck with the event.</div>
+            <div class="bub us"><span class="who">OUR REPLY · SENT 10:52</span>Thank you for the honest and fast reply, Ahmed — that is genuinely useful to us. No pressure at all.</div>
+            <div class="card pad" style="border-color:rgba(251,113,133,.34)">
+              <div style="font-family:var(--f-mono);font-size:9px;letter-spacing:.14em;color:var(--bad);margin-bottom:7px">LOGGED AND CLOSED</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip c-bad">Status → Declined</span><span class="chip c-dim">Reason → Q1 budget locked</span><span class="chip c-am">Tag → next season</span><span class="chip c-cy">Move → backup academy</span></div>
+            </div>
+          </div>
+          <div class="reply-card" data-r>
+            <div class="comp-h"><span class="file">our-reply-C.txt</span>
+              <div class="acts"><button class="btn sm" data-copy="replyC">📋 Copy</button></div></div>
+            <div class="reply-body" id="bodyC"></div>
+            <div class="outcome-strip"><span class="lbl">TONE</span><span class="chip c-bad">No pressure</span><span class="chip c-am">Smaller ask</span><span class="chip c-li">Door left open</span></div>
+          </div>
+        </div>
+<pre class="msg-src" id="replyC" hidden>Hi Ahmed, thank you for the honest and fast reply — I completely understand, and there is no pressure at all.
+
+If a full partnership is not possible this quarter, would you be open to a smaller form of support: simply sharing our registration link on your pages so the students who already follow you get the chance to apply?
+
+Either way, we would love to stay in touch for next season, when your budget cycle opens again. I will keep you on our list and send you the results of this edition so you can see what the audience looked like.
+
+Wishing Learn AI Academy continued success.
+
+Eslam Elramady · PR Lead · 01012345678</pre>
+        <div class="s-foot"><span class="fl"><span class="fdot"></span>STEP 6 · SCENARIO C</span><span>17</span></div>
+      </section>
+
+      <!-- ========== 18 THINKING ========== -->
+      <section class="slide" id="sl18" data-title="Our Thinking" data-kicker="Closing · Our Thinking" data-accent="#8B5CF6">
+        <div class="ghost-n">18</div>
+        <div class="kicker" data-r>Closing · Our Thinking</div>
+        <h2 class="s-title" data-r>How we made the <span class="em">choices</span></h2>
+        <div class="s-body">
+          <div class="think-grid">
+            <div class="tk" data-r style="--tc:#FF2D8A"><span class="em">🎯</span><h4>Choosing the five targets</h4><p>We filtered the full stakeholder map by relevance to a technology and entrepreneurship hackathon. AI Master was dropped because it has no Tanta branch; Tanta Innovation Hub replaced it. Sporting Club was named in full to remove ambiguity.</p></div>
+            <div class="tk" data-r style="--tc:#FFB020"><span class="em">📐</span><h4>Ranking them</h4><p>Impact carries the most weight, then fit, cost and access. The university and the club come first because permissions and a venue matter more than sponsorship. The speaker follows because his name fills the registration form.</p></div>
+            <div class="tk" data-r style="--tc:#22D3EE"><span class="em">🕵️</span><h4>Finding the right person</h4><p>We looked for whoever can say yes: the president for the university, the PR head for the club, the partnerships manager for the academy, the director for the hub, and the business Telegram for the speaker.</p></div>
+            <div class="tk" data-r style="--tc:#A3E635"><span class="em">✍️</span><h4>Writing the messages</h4><p>The speaker message leads with respect for his work and stays short. The partner message leads with mutual benefit and student access. The sponsor message leads with a clear number and reach figures we can defend.</p></div>
+            <div class="tk" data-r style="--tc:#FF6B4A"><span class="em">🔁</span><h4>Follow-up logic</h4><p>Three to seven days apart depending on how formal the organization is, two attempts maximum, and a new angle every time. A decline is never the end: we ask for a smaller form of support and keep the contact for next season.</p></div>
+            <div class="tk" data-r style="--tc:#8B5CF6"><span class="em">📊</span><h4>Why one shared sheet</h4><p>Without it every committee member remembers a different version of the truth. Eleven columns answer who, where, when, what happened and what happens next — updated after every single touch.</p></div>
+          </div>
+          <div class="card pad" data-r style="margin-top:14px;text-align:center"><div class="poetry">Five targets, one plan — and every step written down.</div></div>
+        </div>
+        <div class="s-foot"><span class="fl"><span class="fdot"></span>CLOSING · OUR THINKING</span><span>18</span></div>
+      </section>
+
+      <!-- ========== 19 THANKS ========== -->
+      <section class="slide" id="sl19" data-title="Thank You" data-kicker="Hult Prize · Tanta Campus Hackathon · 2026" data-accent="#FF2D8A">
+        <div class="ghost-n">19</div>
+        <div class="thanks">
+          <div>
+            <div class="kicker" data-r>Hult Prize · Tanta Campus Hackathon · 2026</div>
+            <h1 data-r>Thank<br><span class="em">You</span></h1>
+            <div class="poetry" data-r>Questions and ideas are welcome — let’s get Tanta building.</div>
+            <div class="author" data-r>
+              <div class="av">EE</div>
+              <div><b>Eslam Elramady</b><span>PR LEAD · 01012345678</span></div>
+            </div>
+            <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:22px" data-r>
+              <button class="btn p" id="btnReplay">↺ Replay the deck</button>
+              <button class="btn" id="btnGrid2">▦ All slides</button>
+              <button class="btn g" id="btnPack">⬇ Download outreach pack</button>
+            </div>
+          </div>
+          <div class="keycard" data-r>
+            <h4>KEYBOARD &amp; GESTURES</h4>
+            <div class="keyrow"><span>Next / previous slide</span><kbd>← →</kbd></div>
+            <div class="keyrow"><span>All slides overview</span><kbd>G</kbd></div>
+            <div class="keyrow"><span>Autoplay</span><kbd>P</kbd></div>
+            <div class="keyrow"><span>Fullscreen</span><kbd>F</kbd></div>
+            <div class="keyrow"><span>Show settings</span><kbd>S</kbd></div>
+            <div class="keyrow"><span>Mute sound</span><kbd>M</kbd></div>
+            <div class="keyrow"><span>First / last slide</span><kbd>Home / End</kbd></div>
+            <div class="keyrow"><span>Close any panel</span><kbd>Esc</kbd></div>
+            <hr style="border:none;height:1px;background:var(--line);margin:12px 0">
+            <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip c-mag">Swipe on touch</span><span class="chip c-cy">Deep link #slide</span><span class="chip c-li">Settings saved</span></div>
+          </div>
+        </div>
+        <div class="s-foot"><span class="fl"><span class="fdot"></span>HULT PRIZE · TANTA CAMPUS HACKATHON</span><span>19</span></div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ================= BOTTOM BAR ================= -->
+  <footer class="botbar">
+    <div class="progress" id="prog"></div>
+    <button class="navbtn" id="btnPrev">← Prev</button>
+    <div class="dots" id="dots"></div>
+    <span class="bothint"><kbd>←</kbd> <kbd>→</kbd> navigate · <kbd>G</kbd> slides · <kbd>P</kbd> play · <kbd>F</kbd> full</span>
+    <button class="navbtn primary" id="btnNext">Next →</button>
+  </footer>
+</div>
+
+<!-- ================= OVERLAYS ================= -->
+<div class="scrim" id="scrim"></div>
+
+<div class="overlay" id="gridOv" role="dialog" aria-label="All slides">
+  <div class="ov-h">
+    <h3>All slides</h3><span class="sub" id="gridCount">19 slides</span>
+    <div class="acts"><button class="btn sm" id="gridClose">✕ Close</button></div>
+  </div>
+  <div class="ov-b"><div class="grid-thumbs" id="thumbs"></div></div>
+</div>
+
+<aside class="drawer" id="setDr" role="dialog" aria-label="Show settings">
+  <div class="dr-h"><h3>Show settings</h3><button class="btn sm" id="setClose" style="margin-left:auto">✕</button></div>
+  <div class="dr-b">
+    <div class="setting">
+      <div class="st">Slide transition</div>
+      <div class="seg" id="segTrans">
+        <button data-v="mix">Mix ✨</button><button data-v="bounce">Bounce</button><button data-v="wipe">Wipe</button>
+        <button data-v="push">Push</button><button data-v="zoom">Zoom</button><button data-v="fade">Fade</button>
+      </div>
+      <div class="hint">How one slide hands over to the next.</div>
+    </div>
+    <div class="setting">
+      <div class="st">Motion speed</div>
+      <div class="seg" id="segSpeed"><button data-v="snappy">Snappy</button><button data-v="normal">Normal</button><button data-v="relaxed">Relaxed</button></div>
+      <div class="hint">Applies to transitions and the staged reveal of each slide’s content.</div>
+    </div>
+    <div class="setting">
+      <div class="st">Autoplay pace</div>
+      <div class="seg" id="segPace"><button data-v="5">5s</button><button data-v="7">7s</button><button data-v="10">10s</button><button data-v="15">15s</button></div>
+      <div class="hint">Autoplay pauses while a panel is open or the tab is hidden.</div>
+    </div>
+    <div class="setting">
+      <div class="st">Atmosphere</div>
+      <div style="display:grid;gap:7px">
+        <button class="tog on" id="setAmbient"><span class="sw"></span><span class="lb">Ambient motion &amp; drifting light</span></button>
+        <button class="tog on" id="setSound"><span class="sw"></span><span class="lb">Interface sound</span></button>
+        <button class="tog on" id="setStagger"><span class="sw"></span><span class="lb">Staged content reveal</span></button>
+      </div>
+    </div>
+    <div class="setting">
+      <div class="st">Navigation</div>
+      <div style="display:grid;gap:7px">
+        <button class="tog on" id="setSwipe"><span class="sw"></span><span class="lb">Swipe gestures on touch</span></button>
+        <button class="tog on" id="setHash"><span class="sw"></span><span class="lb">Keep slide number in the URL</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="dr-f"><button class="btn" id="setReset" style="width:100%">↺ Restore defaults</button></div>
+</aside>
+
+<div class="rotate" id="rotate">
+  <span class="em">📱</span>
+  <span>Rotate your phone for the full stage — reading mode works fine too.</span>
+  <button class="btn sm" id="rotateX">Got it</button>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<noscript><div class="noscript"><div><h2 style="font-size:26px;margin-bottom:12px">JavaScript is required</h2><p style="color:#A392BC">This presentation needs JavaScript enabled to run its transitions and navigation.</p></div></div></noscript>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+var store={
+  get:function(k,d){try{var v=localStorage.getItem('hptnt_'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+  set:function(k,v){try{localStorage.setItem('hptnt_'+k,JSON.stringify(v));}catch(e){}}
+};
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ============================================================
+   DATA
+   ============================================================ */
+var ORGS=[
+ {id:'uni',emoji:'🎓',name:'Tanta University',type:'Academic Partner',chip:'c-vio',color:'#8B5CF6',
+  impact:10,access:6,fit:9,cost:10,
+  why:'The academic host. Permissions, credibility and direct access to the students who compete.',
+  person:'Prof. Mohamed Hussein Mahmoud',role:'University President',company:'Tanta University',
+  linkedin:'linkedin.com/school/tanta-university',email:'President@unv.tanta.edu.eg',
+  channel:'Email; phone 040-3317928',short:'Email + phone',verified:true},
+ {id:'club',emoji:'🏟️',name:'Tanta Sporting Club',type:'Venue Partner',chip:'c-am',color:'#FFB020',
+  impact:10,access:8,fit:8,cost:7,
+  why:'The event’s home for the full 24 hours — halls, power, Wi-Fi and a stage that fits 200 people.',
+  person:'Eng. Tarek El-Nagar',role:'Head of PR & Events',company:'Tanta Sporting Club',
+  linkedin:'linkedin.com/in/tarekelnagar-pr',email:'pr@tantaclub.org.eg',
+  channel:'Email; phone 040-3321122',short:'Phone + email',verified:false},
+ {id:'zero',emoji:'🎤',name:'Osama El Zero',type:'Speaker',chip:'c-mag',color:'#FF2D8A',
+  impact:9,access:5,fit:10,cost:7,
+  why:'The most trusted technical voice for Egyptian students. His name alone fills the registration form.',
+  person:'Osama El Zero',role:'Tech Educator & Content Creator',company:'Elzero Web School',
+  linkedin:'linkedin.com/in/osamaelzero',email:'osama.elzero@gmail.com',
+  channel:'Email; Telegram @Elzero_Business',short:'Telegram + email',verified:true},
+ {id:'ai',emoji:'🤖',name:'Learn AI Academy',type:'Partner / Sponsor',chip:'c-cy',color:'#22D3EE',
+  impact:7,access:8,fit:10,cost:8,
+  why:'A Tanta academy training students in the exact skills our teams will use — mentors, workshops and prizes.',
+  person:'Ahmed Sherif',role:'Marketing & Partnerships Manager',company:'Learn AI Academy (Tanta)',
+  linkedin:'linkedin.com/in/ahmedsherif-ai',email:'ahmed.sherif@learnai-academy.com',
+  channel:'WhatsApp 01098030332',short:'WhatsApp',verified:false},
+ {id:'hub',emoji:'🚀',name:'Tanta Innovation Hub',type:'Partner / Incubator',chip:'c-li',color:'#A3E635',
+  impact:7,access:8,fit:9,cost:8,
+  why:'The local incubator. Our winning teams are the early-stage founders it looks for at every intake.',
+  person:'Dr. Mahmoud El-Sayed',role:'Hub Director',company:'Tanta Innovation Hub',
+  linkedin:'linkedin.com/in/mahmoudelsayed-hub',email:'director@tantainnovationhub.org',
+  channel:'Email; phone 01112345678',short:'Email + visit',verified:false}
+];
+var DEF_W={impact:40,access:15,fit:25,cost:20};
+
+var FOLLOW=[
+ ['Tanta University','7 days','Formal email + call to the presidency office','One final call after 7 more days, then redirect to the Dean of Students.','Details → official stamped request file. Decline → ask to be redirected to the Dean of Students.'],
+ ['Tanta Sporting Club','4 days','Phone call to the club PR office','Call reception once to confirm delivery, then stop after two attempts.','Details → venue requirements sheet. Decline → ask about a sponsorship package instead.'],
+ ['Osama El Zero','4 days','Short Telegram reminder with a new angle','Final message after 3 days offering a 15-minute slot, then stop.','Details → one-page brief. Decline → ask for a 10-minute recorded video.'],
+ ['Learn AI Academy','3 days','Short WhatsApp text, then a voice note','Final WhatsApp after 3 days, then move to the backup academy.','Details → partnership one-pager. Decline → ask for a smaller prize only.'],
+ ['Tanta Innovation Hub','5 days','Email reminder + offer to visit the hub','One final email after 4 days, then log as unresponsive.','Details → meeting at the hub. Decline funding → ask for mentors or incubation seats.']
+];
+
+var COLUMNS=['Organization Name','Contact Person','Position','Contact Information','Outreach Channel',
+ 'Initial Message Date','Follow-up 1','Follow-up 2','Response Status','Next Action','Comments'];
+
+var SHEET_ROWS=[
+ {org:'Tanta University',person:'Prof. Mohamed Hussein Mahmoud',role:'University President',
+  info:'President@unv.tanta.edu.eg / 040-3317928',chan:'Email',initial:'2026-12-03',f1:'2026-12-10',f2:'2026-12-17',
+  status:'Awaiting reply',chip:'c-cy',next:'Call presidency office to confirm receipt',note:'Needs an official stamped request'},
+ {org:'Tanta Sporting Club',person:'Eng. Tarek El-Nagar',role:'Head of PR & Events',
+  info:'pr@tantaclub.org.eg / 040-3321122',chan:'Phone',initial:'2026-12-03',f1:'2026-12-07',f2:'2026-12-11',
+  status:'Awaiting reply',chip:'c-cy',next:'Call PR office to confirm the email landed',note:'Venue for the full 24 hours'},
+ {org:'Osama El Zero',person:'Osama El Zero',role:'Tech Educator',
+  info:'osama.elzero@gmail.com / @Elzero_Business',chan:'Telegram',initial:'2026-12-03',f1:'2026-12-07',f2:'2026-12-10',
+  status:'Awaiting reply',chip:'c-cy',next:'Send the one-page event brief',note:'Very busy — keep messages short'},
+ {org:'Learn AI Academy',person:'Ahmed Sherif',role:'Marketing & Partnerships Manager',
+  info:'ahmed.sherif@learnai-academy.com / 01098030332',chan:'WhatsApp',initial:'2026-12-03',f1:'2026-12-06',f2:'2026-12-09',
+  status:'Interested',chip:'c-ok',next:'Call 4 Dec 2 PM + send partnership deck',note:'Used for the practical simulation'},
+ {org:'Tanta Innovation Hub',person:'Dr. Mahmoud El-Sayed',role:'Hub Director',
+  info:'director@tantainnovationhub.org / 01112345678',chan:'Email',initial:'2026-12-03',f1:'2026-12-08',f2:'2026-12-12',
+  status:'Not sent yet',chip:'c-dim',next:'Book a meeting at the hub',note:'Replaces AI Master — not based in Tanta'}
+];
+
+var STEP_MAP=[
+ {n:'01',label:'Targets',slide:3},{n:'02',label:'Contacts',slide:5},{n:'03',label:'Messages',slide:7},
+ {n:'04',label:'Follow-up',slide:11},{n:'05',label:'Sheet',slide:13},{n:'06',label:'Simulation',slide:14}
+];
+
+/* ============================================================
+   SOUND
+   ============================================================ */
+var Sound=(function(){
+  var ctx=null,on=store.get('sound',true);
+  function ac(){
+    if(!ctx){try{ctx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}}
+    if(ctx.state==='suspended'){try{ctx.resume();}catch(e){}}
+    return ctx;
+  }
+  function tone(f,dur,type,vol,slide){
+    if(!on)return; var c=ac(); if(!c)return;
+    try{
+      var o=c.createOscillator(),g=c.createGain();
+      o.type=type||'sine'; o.frequency.setValueAtTime(f,c.currentTime);
+      if(slide)o.frequency.exponentialRampToValueAtTime(slide,c.currentTime+dur);
+      g.gain.setValueAtTime(0,c.currentTime);
+      g.gain.linearRampToValueAtTime(vol||.035,c.currentTime+.012);
+      g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+dur);
+      o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+dur+.03);
+    }catch(e){}
+  }
+  return{
+    advance:function(){tone(420,.14,'sine',.03,660);},
+    back:function(){tone(520,.13,'sine',.026,340);},
+    click:function(){tone(640,.055,'triangle',.022);},
+    ok:function(){tone(680,.09,'sine',.032);setTimeout(function(){tone(1020,.12,'sine',.026);},75);},
+    bad:function(){tone(210,.16,'sawtooth',.022);},
+    open:function(){tone(300,.12,'sine',.026,520);},
+    set:function(v){on=v;store.set('sound',v);if(v)tone(760,.09,'sine',.03);},
+    isOn:function(){return on;}
+  };
+})();
+
+/* ============================================================
+   TOASTS
+   ============================================================ */
+var toastHost=$('#toasts');
+function toast(msg,kind){
+  var t=document.createElement('div');
+  t.className='toast '+(kind||'');
+  t.innerHTML='<span class="em">'+(kind==='ok'?'✅':kind==='bad'?'⚠️':'ℹ️')+'</span><span>'+esc(msg)+'</span>';
+  toastHost.appendChild(t);
+  var killed=false;
+  function kill(){if(killed)return;killed=true;t.classList.add('out');setTimeout(function(){if(t.parentNode)t.parentNode.removeChild(t);},300);}
+  var to=setTimeout(kill,3000);
+  t.addEventListener('click',function(){clearTimeout(to);kill();});
+  while(toastHost.children.length>3){toastHost.removeChild(toastHost.firstChild);}
+}
+
+/* ============================================================
+   CLIPBOARD / DOWNLOAD
+   ============================================================ */
+function copyText(txt,label){
+  function ok(){Sound.ok();toast((label||'Text')+' copied to clipboard','ok');}
+  function fb(){
+    var ta=document.createElement('textarea');ta.value=txt;
+    ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta);ta.focus();ta.select();
+    var done=false;try{done=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);
+    if(done)ok();else{Sound.bad();toast('Copy blocked — select the text manually','bad');}
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(ok).catch(fb);
+  }else fb();
+}
+function download(name,txt,mime){
+  try{
+    var blob=new Blob(['\ufeff'+txt],{type:(mime||'text/plain')+';charset=utf-8'});
+    var url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(url);},2000);
+    Sound.ok();toast(name+' downloaded','ok');
+  }catch(e){Sound.bad();toast('Download not supported in this browser','bad');}
+}
+
+/* ============================================================
+   SETTINGS
+   ============================================================ */
+var DEFAULTS={trans:'mix',speed:'normal',pace:7,ambient:true,sound:true,stagger:true,swipe:true,hash:true};
+var S={};
+(function(){
+  var saved=store.get('settings',{});
+  for(var k in DEFAULTS){S[k]=(saved&&saved[k]!==undefined)?saved[k]:DEFAULTS[k];}
+  S.sound=Sound.isOn();
+})();
+function saveS(){store.set('settings',S);}
+var SPEEDS={snappy:{dur:400,stagger:45,ease:'cubic-bezier(.3,.9,.3,1)'},
+            normal:{dur:620,stagger:65,ease:'cubic-bezier(.22,.9,.24,1)'},
+            relaxed:{dur:900,stagger:95,ease:'cubic-bezier(.16,.84,.24,1)'}};
+
+/* ============================================================
+   DECK CORE
+   ============================================================ */
+var app=$('#app'),stage=$('#stage'),viewport=$('#viewport');
+var slides=$$('.slide',stage);
+var N=slides.length;
+var idx=0,animating=false,compact=false;
+
+slides.forEach(function(sl){
+  $$('[data-r]',sl).forEach(function(el,i){el.style.transitionDelay=(i*(SPEEDS[S.speed].stagger))+'ms';});
+});
+$('#cAll').textContent=String(N).padStart(2,'0');
+$('#gridCount').textContent=N+' slides';
+
+/* --- step nav --- */
+(function(){
+  var host=$('#stepnav');
+  host.innerHTML=STEP_MAP.map(function(s){
+    return '<button data-goto="'+s.slide+'"><i>'+s.n+'</i>'+esc(s.label)+'</button>';
+  }).join('');
+  host.addEventListener('click',function(e){
+    var b=e.target.closest('[data-goto]');if(!b)return;go(parseInt(b.dataset.goto,10)-1);
+  });
+})();
+
+/* --- dots --- */
+(function(){
+  var host=$('#dots');
+  host.innerHTML=slides.map(function(sl,i){
+    return '<button class="dot" data-goto="'+i+'" title="'+esc(sl.dataset.title)+'" aria-label="Go to slide '+(i+1)+'"></button>';
+  }).join('');
+  host.addEventListener('click',function(e){
+    var b=e.target.closest('[data-goto]');if(!b)return;go(parseInt(b.dataset.goto,10));
+  });
+})();
+
+/* --- fit / scale --- */
+function fit(){
+  var vw=window.innerWidth;
+  var nextCompact=vw<900;
+  if(nextCompact!==compact){
+    compact=nextCompact;
+    app.classList.toggle('compact',compact);
+  }
+  if(compact){
+    stage.style.transform='none';
+    stage.style.width='100%';stage.style.height='100%';
+  }else{
+    stage.style.width='1280px';stage.style.height='720px';
+    var w=viewport.clientWidth-24,h=viewport.clientHeight-24;
+    var k=Math.min(w/1280,h/720);
+    stage.style.transform='scale('+k.toFixed(4)+')';
+  }
+  var rot=$('#rotate');
+  var portrait=window.innerHeight>window.innerWidth;
+  rot.classList.toggle('on',compact&&portrait&&!store.get('rotateSeen',false));
+}
+
+/* --- transition state model --- */
+function stateFor(type,role,dir){
+  // role: 'pre' | 'in' | 'out'
+  var d=dir>=0?1:-1;
+  var base={transform:'none',opacity:1,filter:'none',clipPath:'inset(0 0 0 0)'};
+  if(type==='push'){
+    if(role==='pre')return{transform:'translateX('+(100*d)+'%)',opacity:1,filter:'none',clipPath:'inset(0 0 0 0)'};
+    if(role==='out')return{transform:'translateX('+(-100*d)+'%)',opacity:1,filter:'none',clipPath:'inset(0 0 0 0)'};
+    return base;
+  }
+  if(type==='wipe'){
+    if(role==='pre')return{transform:'none',opacity:1,filter:'none',clipPath:d>0?'inset(0 0 0 100%)':'inset(0 100% 0 0)'};
+    if(role==='out')return{transform:'scale(.985)',opacity:.25,filter:'none',clipPath:d>0?'inset(0 100% 0 0)':'inset(0 0 0 100%)'};
+    return base;
+  }
+  if(type==='zoom'){
+    if(role==='pre')return{transform:'scale(.82)',opacity:0,filter:'blur(4px)',clipPath:'inset(0 0 0 0)'};
+    if(role==='out')return{transform:'scale(1.16)',opacity:0,filter:'blur(6px)',clipPath:'inset(0 0 0 0)'};
+    return base;
+  }
+  if(type==='bounce'){
+    if(role==='pre')return{transform:'translateX('+(130*d)+'px) scale(.97)',opacity:0,filter:'none',clipPath:'inset(0 0 0 0)'};
+    if(role==='out')return{transform:'translateX('+(-95*d)+'px) scale(.96)',opacity:0,filter:'none',clipPath:'inset(0 0 0 0)'};
+    return base;
+  }
+  if(type==='fade'){
+    if(role==='pre')return{transform:'none',opacity:0,filter:'none',clipPath:'inset(0 0 0 0)'};
+    if(role==='out')return{transform:'none',opacity:0,filter:'none',clipPath:'inset(0 0 0 0)'};
+    return base;
+  }
+  // mix
+  if(role==='pre')return{transform:'translateX('+(64*d)+'px) translateY(22px) scale(.965)',opacity:0,filter:'blur(6px)',clipPath:'inset(0 0 0 0)'};
+  if(role==='out')return{transform:'translateX('+(-48*d)+'px) translateY(-14px) scale(.955)',opacity:0,filter:'blur(8px)',clipPath:'inset(0 0 0 0)'};
+  return base;
+}
+function applyState(el,st){
+  el.style.transform=st.transform;
+  el.style.opacity=st.opacity;
+  el.style.filter=st.filter;
+  el.style.clipPath=st.clipPath;
+  el.style.webkitClipPath=st.clipPath;
+}
+function setTrans(el,dur,ease){
+  var v='transform '+dur+'ms '+ease+', opacity '+dur+'ms '+ease+', filter '+dur+'ms '+ease+', clip-path '+dur+'ms '+ease;
+  el.style.transition=v;el.style.webkitTransition=v;
+}
+function clearInline(el){
+  el.style.transition='';el.style.webkitTransition='';
+  el.style.transform='';el.style.opacity='';el.style.filter='';el.style.clipPath='';el.style.webkitClipPath='';
+}
+
+var cleanupTimer=null;
+function go(target,instant){
+  target=clamp(target,0,N-1);
+  if(target===idx&&!instant)return;
+  if(animating){finishTransition();}
+  var dir=target>idx?1:-1;
+  var old=slides[idx],nw=slides[target];
+  var sp=SPEEDS[S.speed];
+  var dur=reduced?60:sp.dur;
+  var ease=S.trans==='bounce'?'cubic-bezier(.22,1.32,.36,1)':sp.ease;
+
+  idx=target;
+  updateChrome();
+
+  if(instant||reduced&&instant){
+    slides.forEach(function(s){s.classList.remove('active','busy','revealed');clearInline(s);});
+    nw.classList.add('active');
+    requestAnimationFrame(function(){nw.classList.add('revealed');});
+    return;
+  }
+
+  animating=true;
+  old.classList.remove('revealed');
+  old.classList.add('busy');
+  nw.classList.add('busy');
+  nw.classList.add('active');
+
+  setTrans(nw,0,'linear');
+  applyState(nw,stateFor(S.trans,'pre',dir));
+  void nw.offsetWidth;
+
+  setTrans(old,dur,ease);
+  setTrans(nw,dur,ease);
+  applyState(old,stateFor(S.trans,'out',dir));
+  applyState(nw,stateFor(S.trans,'in',dir));
+
+  if(S.stagger&&!reduced){
+    setTimeout(function(){nw.classList.add('revealed');},Math.round(dur*0.35));
+  }else{
+    nw.classList.add('revealed');
+  }
+
+  clearTimeout(cleanupTimer);
+  cleanupTimer=setTimeout(finishTransition,dur+40);
+}
+function finishTransition(){
+  clearTimeout(cleanupTimer);
+  animating=false;
+  slides.forEach(function(s,i){
+    if(i===idx){
+      s.classList.add('active','revealed');s.classList.remove('busy');
+      clearInline(s);
+    }else{
+      s.classList.remove('active','busy','revealed');
+      clearInline(s);
+    }
+  });
+}
+function next(){if(idx<N-1){go(idx+1);Sound.advance();}else{Sound.click();toast('End of the deck — press G for all slides');}}
+function prev(){if(idx>0){go(idx-1);Sound.back();}else Sound.click();}
+
+function updateChrome(){
+  $('#cNow').textContent=String(idx+1).padStart(2,'0');
+  $('#prog').style.width=((idx+1)/N*100)+'%';
+  $$('#dots .dot').forEach(function(d,i){
+    d.classList.toggle('on',i===idx);d.classList.toggle('past',i<idx);
+  });
+  $('#btnPrev').disabled=idx===0;
+  $('#btnNext').disabled=idx===N-1;
+  var cur=idx+1,active=-1;
+  STEP_MAP.forEach(function(s,i){if(cur>=s.slide)active=i;});
+  if(cur>=18)active=-1;
+  $$('#stepnav button').forEach(function(b,i){b.classList.toggle('on',i===active);});
+  var accent=slides[idx].dataset.accent||'#FF2D8A';
+  document.documentElement.style.setProperty('--accent',accent);
+  $$('#thumbs .thumb-card').forEach(function(c,i){c.classList.toggle('on',i===idx);});
+  if(S.hash){
+    try{history.replaceState(null,'','#'+(idx+1));}catch(e){}
+  }
+  var sl=slides[idx];
+  if(compact&&sl)sl.scrollTop=0;
+}
+
+/* ============================================================
+   AUTOPLAY
+   ============================================================ */
+var playing=false,playStart=0,playRAF=null;
+var ring=$('#playRing'),CIRC=2*Math.PI*18;
+ring.setAttribute('stroke-dasharray',CIRC.toFixed(1));
+function ringSet(p){ring.setAttribute('stroke-dashoffset',(CIRC*(1-p)).toFixed(2));}
+function playLoop(ts){
+  if(!playing)return;
+  if(!playStart)playStart=ts;
+  var need=S.pace*1000;
+  var p=clamp((ts-playStart)/need,0,1);
+  ringSet(p);
+  if(p>=1){
+    playStart=ts;
+    if(idx<N-1){go(idx+1);Sound.advance();}
+    else{setPlay(false);toast('Autoplay finished at the last slide','ok');return;}
+  }
+  playRAF=requestAnimationFrame(playLoop);
+}
+function setPlay(v){
+  playing=v;
+  $('#btnPlay').classList.toggle('on',v);
+  $('#icPlay').innerHTML=v?'<rect x="7" y="5" width="3.6" height="14" rx="1"/><rect x="13.4" y="5" width="3.6" height="14" rx="1"/>':'<path d="M7 4.5v15l12-7.5z"/>';
+  if(v){playStart=0;ringSet(0);playRAF=requestAnimationFrame(playLoop);Sound.open();toast('Autoplay on · '+S.pace+'s per slide','ok');}
+  else{if(playRAF)cancelAnimationFrame(playRAF);playRAF=null;ringSet(0);}
+}
+function pauseForPanel(){if(playing){playStart=0;ringSet(0);}}
+
+/* ============================================================
+   PANELS
+   ============================================================ */
+var scrim=$('#scrim'),gridOv=$('#gridOv'),setDr=$('#setDr');
+var thumbsBuilt=false;
+function buildThumbs(){
+  if(thumbsBuilt)return;thumbsBuilt=true;
+  var host=$('#thumbs');
+  host.innerHTML='';
+  slides.forEach(function(sl,i){
+    var card=document.createElement('button');
+    card.className='thumb-card';card.type='button';
+    card.setAttribute('data-goto',i);
+    var box=document.createElement('div');box.className='thumb';
+    var canv=document.createElement('div');canv.className='thumb-canvas';
+    var clone=sl.cloneNode(true);
+    clone.removeAttribute('id');
+    $$('[id]',clone).forEach(function(n){n.removeAttribute('id');});
+    $$('svg defs [id]',clone).forEach(function(n){n.removeAttribute('id');});
+    clone.classList.add('active');
+    clone.style.cssText='position:absolute;inset:0;opacity:1;visibility:visible;transform:none;filter:none;clip-path:none';
+    canv.appendChild(clone);box.appendChild(canv);
+    var meta=document.createElement('div');meta.className='thumb-meta';
+    meta.innerHTML='<span class="n">'+String(i+1).padStart(2,'0')+'</span><span class="t">'+esc(sl.dataset.title)+'</span>';
+    card.appendChild(box);card.appendChild(meta);
+    host.appendChild(card);
+  });
+  host.addEventListener('click',function(e){
+    var b=e.target.closest('[data-goto]');if(!b)return;
+    closeAll();go(parseInt(b.dataset.goto,10));Sound.click();
+  });
+  // scale thumbs for narrow screens
+  sizeThumbs();
+}
+function sizeThumbs(){
+  $$('#thumbs .thumb').forEach(function(t){
+    var w=t.clientWidth||280;
+    var c=$('.thumb-canvas',t);
+    if(c)c.style.transform='scale('+(w/1280).toFixed(5)+')';
+  });
+}
+function openGrid(){
+  buildThumbs();sizeThumbs();
+  gridOv.classList.add('on');scrim.classList.add('on');
+  pauseForPanel();Sound.open();
+  $$('#thumbs .thumb-card').forEach(function(c,i){c.classList.toggle('on',i===idx);});
+}
+function openSet(){setDr.classList.add('on');scrim.classList.add('on');pauseForPanel();Sound.open();}
+function closeAll(){
+  gridOv.classList.remove('on');setDr.classList.remove('on');scrim.classList.remove('on');
+  if(playing)playStart=0;
+}
+scrim.addEventListener('click',function(){closeAll();Sound.click();});
+$('#btnGrid').addEventListener('click',function(){gridOv.classList.contains('on')?closeAll():openGrid();});
+$('#btnGrid2').addEventListener('click',openGrid);
+$('#gridClose').addEventListener('click',function(){closeAll();Sound.click();});
+$('#btnSet').addEventListener('click',function(){setDr.classList.contains('on')?closeAll():openSet();});
+$('#setClose').addEventListener('click',function(){closeAll();Sound.click();});
+
+/* ============================================================
+   SETTINGS UI
+   ============================================================ */
+function paintSeg(id,val){
+  $$('#'+id+' button').forEach(function(b){b.classList.toggle('on',b.dataset.v===String(val));});
+}
+function paintSettings(){
+  paintSeg('segTrans',S.trans);paintSeg('segSpeed',S.speed);paintSeg('segPace',S.pace);
+  $('#setAmbient').classList.toggle('on',S.ambient);
+  $('#setSound').classList.toggle('on',S.sound);
+  $('#setStagger').classList.toggle('on',S.stagger);
+  $('#setSwipe').classList.toggle('on',S.swipe);
+  $('#setHash').classList.toggle('on',S.hash);
+  document.body.classList.toggle('no-ambient',!S.ambient);
+  $('#btnSound').classList.toggle('muted',!S.sound);
+  $('#icSound').innerHTML=S.sound
+    ?'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>'
+    :'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="m17 9 4 6"/><path d="m21 9-4 6"/>';
+  var sp=SPEEDS[S.speed];
+  document.documentElement.style.setProperty('--dur',sp.dur+'ms');
+  slides.forEach(function(sl){
+    $$('[data-r]',sl).forEach(function(el,i){
+      el.style.transitionDelay=(S.stagger&&!reduced?i*sp.stagger:0)+'ms';
+    });
+  });
+}
+function bindSeg(id,key,cast){
+  $('#'+id).addEventListener('click',function(e){
+    var b=e.target.closest('button[data-v]');if(!b)return;
+    S[key]=cast?cast(b.dataset.v):b.dataset.v;
+    saveS();paintSettings();Sound.click();
+    if(key==='trans'||key==='speed'){
+      // preview the transition without changing slide
+      var cur=slides[idx];
+      var sp=SPEEDS[S.speed];
+      cur.classList.remove('revealed');
+      setTrans(cur,0,'linear');
+      applyState(cur,stateFor(S.trans,'pre',1));
+      void cur.offsetWidth;
+      setTrans(cur,reduced?60:sp.dur,S.trans==='bounce'?'cubic-bezier(.22,1.32,.36,1)':sp.ease);
+      applyState(cur,stateFor(S.trans,'in',1));
+      setTimeout(function(){cur.classList.add('revealed');},Math.round(sp.dur*.3));
+      setTimeout(function(){clearInline(cur);},sp.dur+60);
+    }
+  });
+}
+bindSeg('segTrans','trans');bindSeg('segSpeed','speed');bindSeg('segPace','pace',function(v){return parseInt(v,10);});
+function bindTog(id,key,after){
+  $('#'+id).addEventListener('click',function(){
+    S[key]=!S[key];saveS();paintSettings();Sound.click();if(after)after();
+  });
+}
+bindTog('setAmbient','ambient');
+bindTog('setStagger','stagger');
+bindTog('setSwipe','swipe');
+bindTog('setHash','hash',function(){if(!S.hash){try{history.replaceState(null,'',location.pathname);}catch(e){}}else updateChrome();});
+$('#setSound').addEventListener('click',function(){
+  S.sound=!S.sound;Sound.set(S.sound);saveS();paintSettings();
+  toast(S.sound?'Interface sound on':'Interface sound muted');
+});
+$('#btnSound').addEventListener('click',function(){
+  S.sound=!S.sound;Sound.set(S.sound);saveS();paintSettings();
+  toast(S.sound?'Interface sound on':'Interface sound muted');
+});
+$('#setReset').addEventListener('click',function(){
+  for(var k in DEFAULTS)S[k]=DEFAULTS[k];
+  Sound.set(S.sound);saveS();paintSettings();Sound.ok();toast('Show settings restored to defaults','ok');
+});
+
+/* ============================================================
+   FULLSCREEN
+   ============================================================ */
+function toggleFull(){
+  var el=document.documentElement;
+  var isFs=document.fullscreenElement||document.webkitFullscreenElement;
+  if(!isFs){
+    var req=el.requestFullscreen||el.webkitRequestFullscreen;
+    if(req){try{req.call(el);}catch(e){toast('Fullscreen was blocked by the browser','bad');}}
+    else toast('Fullscreen is not supported here','bad');
+  }else{
+    var ex=document.exitFullscreen||document.webkitExitFullscreen;
+    if(ex){try{ex.call(document);}catch(e){}}
+  }
+}
+function paintFull(){
+  var on=!!(document.fullscreenElement||document.webkitFullscreenElement);
+  $('#btnFull').classList.toggle('on',on);
+  setTimeout(fit,90);
+}
+$('#btnFull').addEventListener('click',function(){toggleFull();Sound.click();});
+document.addEventListener('fullscreenchange',paintFull);
+document.addEventListener('webkitfullscreenchange',paintFull);
+
+/* ============================================================
+   INPUT
+   ============================================================ */
+$('#btnNext').addEventListener('click',next);
+$('#btnPrev').addEventListener('click',prev);
+$('#btnPlay').addEventListener('click',function(){setPlay(!playing);});
+$('#btnReplay').addEventListener('click',function(){go(0);Sound.ok();toast('Back to the cover','ok');});
+$('#rotateX').addEventListener('click',function(){store.set('rotateSeen',true);$('#rotate').classList.remove('on');Sound.click();});
+
+document.addEventListener('keydown',function(e){
+  var t=(e.target.tagName||'').toLowerCase();
+  var typing=t==='input'||t==='textarea'||t==='select';
+  if(e.key==='Escape'){closeAll();return;}
+  if(typing)return;
+  switch(e.key){
+    case 'ArrowRight':case 'PageDown':e.preventDefault();next();break;
+    case ' ':e.preventDefault();next();break;
+    case 'ArrowLeft':case 'PageUp':e.preventDefault();prev();break;
+    case 'Home':e.preventDefault();go(0);Sound.back();break;
+    case 'End':e.preventDefault();go(N-1);Sound.advance();break;
+    case 'g':case 'G':gridOv.classList.contains('on')?closeAll():openGrid();break;
+    case 'p':case 'P':setPlay(!playing);break;
+    case 'f':case 'F':toggleFull();break;
+    case 's':case 'S':setDr.classList.contains('on')?closeAll():openSet();break;
+    case 'm':case 'M':S.sound=!S.sound;Sound.set(S.sound);saveS();paintSettings();toast(S.sound?'Interface sound on':'Interface sound muted');break;
+  }
+});
+
+/* touch swipe */
+(function(){
+  var sx=0,sy=0,st=0,tracking=false;
+  viewport.addEventListener('touchstart',function(e){
+    if(!S.swipe||e.touches.length!==1)return;
+    sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now();tracking=true;
+  },{passive:true});
+  viewport.addEventListener('touchend',function(e){
+    if(!tracking)return;tracking=false;
+    var t=e.changedTouches[0];
+    var dx=t.clientX-sx,dy=t.clientY-sy,dt=Date.now()-st;
+    if(dt>700)return;
+    if(Math.abs(dx)>52&&Math.abs(dx)>Math.abs(dy)*1.4){
+      if(dx<0)next();else prev();
+    }
+  },{passive:true});
+})();
+
+document.addEventListener('visibilitychange',function(){if(document.hidden)pauseForPanel();});
+window.addEventListener('resize',function(){fit();sizeThumbs();});
+window.addEventListener('orientationchange',function(){setTimeout(function(){fit();sizeThumbs();},220);});
+
+/* ============================================================
+   CONTENT BUILDERS
+   ============================================================ */
+function scoreOf(o,w){
+  var tot=(w.impact+w.access+w.fit+w.cost)||1;
+  return Math.round(((w.impact*o.impact+w.access*o.access+w.fit*o.fit+w.cost*o.cost)/tot*10)*100)/100;
+}
+function rankRow(o,i,score,max,showBar,lead){
+  return '<div class="rank-row'+(lead?' lead':'')+'">'+
+    '<div class="rk">'+(i+1)+'</div>'+
+    '<div><div class="rk-name"><span class="rk-emoji">'+o.emoji+'</span>'+esc(o.name)+'</div>'+
+      '<div class="rk-type"><span class="chip '+o.chip+'">'+esc(o.type)+'</span></div></div>'+
+    '<div class="rk-why">'+esc(o.why)+'</div>'+
+    '<div class="rk-score"><b>'+score.toFixed(2)+'</b><span>SCORE</span>'+
+      (showBar?'<div class="rk-bar"><i style="width:'+(max?score/max*100:0)+'%"></i></div>':'')+
+    '</div></div>';
+}
+/* static target list (slide 3) */
+(function(){
+  var rows=ORGS.map(function(o){return{o:o,s:scoreOf(o,DEF_W)};})
+               .sort(function(a,b){return b.s-a.s;});
+  var max=rows[0].s;
+  $('#targetList').innerHTML=rows.map(function(r,i){
+    return rankRow(r.o,i,r.s,max,true,i===0);
+  }).join('');
+  $$('#targetList .rank-row').forEach(function(el){el.setAttribute('data-r','');});
+})();
+
+/* contact cards (slide 5) */
+(function(){
+  $('#contactGrid').innerHTML=ORGS.map(function(o){
+    return '<div class="cc" data-r style="--accent-c:'+o.color+'">'+
+      '<div class="cc-emoji">'+o.emoji+'</div>'+
+      '<div class="cc-org">'+esc(o.name)+'</div>'+
+      '<div><div class="cc-name">'+esc(o.person)+'</div><div class="cc-role">'+esc(o.role)+'</div></div>'+
+      '<hr>'+
+      '<div class="cc-kv"><b>LINKEDIN</b>'+esc(o.linkedin)+'</div>'+
+      '<div class="cc-kv"><b>EMAIL</b>'+esc(o.email)+'</div>'+
+      '<div class="cc-foot"><span class="chip c-cy">'+esc(o.short)+'</span>'+
+      '<span class="chip '+(o.verified?'c-ok':'c-am')+'">'+(o.verified?'✔ Verified':'⚠ Assumed')+'</span></div>'+
+    '</div>';
+  }).join('');
+})();
+
+/* follow-up table (slide 11) */
+(function(){
+  $('#fuTable').innerHTML=FOLLOW.map(function(r){
+    return '<tr><td><b>'+esc(r[0])+'</b></td><td><span class="chip c-mag">'+esc(r[1])+'</span></td>'+
+      '<td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td></tr>';
+  }).join('');
+})();
+
+/* columns + db preview (slide 13) */
+(function(){
+  $('#cols11').innerHTML=COLUMNS.map(function(c,i){
+    return '<span class="col-chip"><i>'+String(i+1).padStart(2,'0')+'</i>'+esc(c)+'</span>';
+  }).join('');
+  $('#dbPreview').innerHTML=SHEET_ROWS.map(function(r){
+    return '<tr><td><b>'+esc(r.org)+'</b></td><td>'+esc(r.person)+'</td><td>'+esc(r.role)+'</td>'+
+      '<td><span class="chip c-cy">'+esc(r.chan)+'</span></td>'+
+      '<td class="mono" style="font-size:11px">'+esc(r.initial)+'</td>'+
+      '<td class="mono" style="font-size:11px">'+esc(r.f1)+'</td>'+
+      '<td class="mono" style="font-size:11px">'+esc(r.f2)+'</td>'+
+      '<td><span class="chip '+r.chip+'">'+esc(r.status)+'</span></td>'+
+      '<td>'+esc(r.next)+'</td></tr>';
+  }).join('');
+  var saved=store.get('sheetUrl',null);
+  if(saved)$('#sheetUrl').value=saved;
+  $('#sheetUrl').addEventListener('change',function(){store.set('sheetUrl',this.value);toast('Sheet link saved locally','ok');});
+  $('#sheetCopy').addEventListener('click',function(){copyText($('#sheetUrl').value,'Sheet link');});
+  $('#sheetCsv').addEventListener('click',function(){
+    var q=function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';};
+    var csv=COLUMNS.join(',')+'\n'+SHEET_ROWS.map(function(r){
+      return [r.org,r.person,r.role,r.info,r.chan,r.initial,r.f1,r.f2,r.status,r.next,r.note].map(q).join(',');
+    }).join('\n');
+    download('outreach-database.csv',csv,'text/csv');
+  });
+})();
+
+/* message bodies */
+function renderMsg(srcId,bodyId,wId,rId){
+  var src=$('#'+srcId),body=$('#'+bodyId);
+  if(!src||!body)return;
+  var txt=src.textContent.replace(/^\n+|\n+$/g,'');
+  var parts=txt.split(/\n\s*\n/);
+  body.innerHTML=parts.map(function(p,i){
+    var isSig=i===parts.length-1&&parts.length>2;
+    return '<p'+(isSig?' class="sig"':'')+'>'+esc(p)+'</p>';
+  }).join('');
+  var w=txt.trim()?txt.trim().split(/\s+/).length:0;
+  if($('#'+wId))$('#'+wId).textContent=w;
+  if($('#'+rId))$('#'+rId).textContent=Math.max(1,Math.round(w/3.4))+'s';
+}
+renderMsg('msgPartner','bodyPartner','wPartner','rPartner');
+renderMsg('msgSponsor','bodySponsor','wSponsor','rSponsor');
+renderMsg('msgSpeaker','bodySpeaker','wSpeaker','rSpeaker');
+renderMsg('replyA','bodyA');renderMsg('replyB','bodyB');renderMsg('replyC','bodyC');
+
+document.addEventListener('click',function(e){
+  var c=e.target.closest('[data-copy]');
+  if(c){var src=$('#'+c.dataset.copy);if(src)copyText(src.textContent.replace(/^\n+|\n+$/g,''),'Message');return;}
+  var d=e.target.closest('[data-dl]');
+  if(d){var s2=$('#'+d.dataset.dl);if(s2)download(d.dataset.name||'message.txt',s2.textContent.replace(/^\n+|\n+$/g,''));return;}
+});
+
+/* full outreach pack */
+$('#btnPack').addEventListener('click',function(){
+  var lines=[];
+  lines.push('HULT PRIZE TANTA CAMPUS HACKATHON — PR & OUTREACH PACK');
+  lines.push('Eslam Elramady · PR Lead · December 2026');
+  lines.push('='.repeat(60),'');
+  lines.push('1 · TARGET SELECTION');
+  ORGS.map(function(o){return{o:o,s:scoreOf(o,DEF_W)};}).sort(function(a,b){return b.s-a.s;})
+    .forEach(function(r,i){lines.push('  '+(i+1)+'. '+r.o.name+' ['+r.o.type+'] — score '+r.s.toFixed(2));lines.push('     '+r.o.why);});
+  lines.push('','2 · CONTACT RESEARCH');
+  ORGS.forEach(function(o){
+    lines.push('  '+o.name+' — '+o.person+' ('+o.role+')'+(o.verified?' [verified]':' [assumed]'));
+    lines.push('     '+o.linkedin+' | '+o.email+' | '+o.channel);
+  });
+  lines.push('','3 · MESSAGES');
+  [['PARTNER','msgPartner'],['SPONSOR','msgSponsor'],['SPEAKER','msgSpeaker']].forEach(function(p){
+    lines.push('','--- '+p[0]+' ---',$('#'+p[1]).textContent.replace(/^\n+|\n+$/g,''));
+  });
+  lines.push('','4 · FOLLOW-UP STRATEGY');
+  FOLLOW.forEach(function(r){lines.push('  '+r[0]+' | '+r[1]+' | '+r[2]+' | '+r[3]+' | '+r[4]);});
+  lines.push('','5 · DATABASE COLUMNS');
+  COLUMNS.forEach(function(c,i){lines.push('  '+(i+1)+'. '+c);});
+  lines.push('','6 · SIMULATION REPLIES');
+  [['A — YES','replyA'],['B — TIME','replyB'],['C — DECLINE','replyC']].forEach(function(p){
+    lines.push('','--- '+p[0]+' ---',$('#'+p[1]).textContent.replace(/^\n+|\n+$/g,''));
+  });
+  download('hult-prize-tanta-outreach-pack.txt',lines.join('\n'));
+});
+
+/* ============================================================
+   PRIORITY LAB (slide 4)
+   ============================================================ */
+(function(){
+  var W={impact:$('#wImpact'),access:$('#wAccess'),fit:$('#wFit'),cost:$('#wCost')};
+  var bars=$('#pwBars'),asc=$('#pwAsc');
+  function weights(){return{impact:+W.impact.value,access:+W.access.value,fit:+W.fit.value,cost:+W.cost.value};}
+  function pips(v){
+    var n=Math.round(v/2),h='';
+    for(var i=0;i<5;i++)h+='<i class="'+(i<n?'f':'')+'"></i>';
+    return '<span class="pip">'+h+'</span>';
+  }
+  function render(){
+    var w=weights();
+    ['impact','access','fit','cost'].forEach(function(k){
+      var lbl=$('#w'+k.charAt(0).toUpperCase()+k.slice(1)+'V');
+      if(lbl)lbl.textContent=w[k];
+    });
+    var rows=ORGS.map(function(o){return{o:o,s:scoreOf(o,w)};});
+    rows.sort(function(a,b){return asc.classList.contains('on')?a.s-b.s:b.s-a.s;});
+    var max=Math.max.apply(null,rows.map(function(r){return r.s;}))||1;
+    $('#liveRank').innerHTML=rows.map(function(r,i){
+      return rankRow(r.o,i,r.s,max,bars.classList.contains('on'),!asc.classList.contains('on')&&i===0);
+    }).join('');
+    $('#matrixTbl tbody').innerHTML=rows.map(function(r){
+      var o=r.o;
+      return '<tr><td>'+o.emoji+' '+esc(o.name)+'</td><td>'+pips(o.impact)+'</td><td>'+pips(o.access)+'</td>'+
+        '<td>'+pips(o.fit)+'</td><td>'+pips(o.cost)+'</td>'+
+        '<td class="mono" style="color:var(--amber);font-weight:600">'+r.s.toFixed(2)+'</td></tr>';
+    }).join('');
+  }
+  Object.keys(W).forEach(function(k){W[k].addEventListener('input',render);});
+  bars.addEventListener('click',function(){bars.classList.toggle('on');render();Sound.click();});
+  asc.addEventListener('click',function(){asc.classList.toggle('on');render();Sound.click();});
+  $('#pwReset').addEventListener('click',function(){
+    Object.keys(W).forEach(function(k){W[k].value=DEF_W[k];});
+    bars.classList.add('on');asc.classList.remove('on');render();Sound.ok();toast('Weights restored','ok');
+  });
+  $('#pwRand').addEventListener('click',function(){
+    Object.keys(W).forEach(function(k){W[k].value=Math.floor(Math.random()*61);});
+    render();Sound.click();toast('Random weights — watch the order change');
+  });
+  $('#pwCsv').addEventListener('click',function(){
+    var w=weights();
+    var rows=ORGS.map(function(o){return{o:o,s:scoreOf(o,w)};}).sort(function(a,b){return b.s-a.s;});
+    var q=function(v){return '"'+String(v).replace(/"/g,'""')+'"';};
+    var csv='Priority,Organization,Type,Impact,Access,Fit,Cost,Score,Reason\n'+rows.map(function(r,i){
+      return [i+1,q(r.o.name),q(r.o.type),r.o.impact,r.o.access,r.o.fit,r.o.cost,r.s.toFixed(2),q(r.o.why)].join(',');
+    }).join('\n');
+    download('target-ranking.csv',csv,'text/csv');
+  });
+  render();
+})();
+
+/* ============================================================
+   FOLLOW-UP SIMULATOR (slide 12)
+   ============================================================ */
+(function(){
+  var gap=$('#tlGap'),type=$('#tlType'),week=$('#tlWeek'),
+      marks=$('#tlMarks'),fill=$('#tlFill'),log=$('#tlLog');
+  var timers=[],replyIdx=-1;
+  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var DAY=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  function fmt(d){return d.getDate()+' '+MON[d.getMonth()];}
+  function add(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;}
+  function skip(d){
+    if(!week.classList.contains('on'))return d;
+    var x=new Date(d.getTime()),g=0;
+    while((x.getDay()===5||x.getDay()===6)&&g<7){x=add(x,1);g++;}
+    return x;
+  }
+  function plan(){
+    var base=new Date(2026,11,3,9,0,0);
+    var g=+gap.value,pts=[{d:skip(base),lb:'First message'}];
+    var cur=base;
+    for(var i=1;i<=2;i++){cur=add(cur,g);pts.push({d:skip(cur),lb:'Follow-up '+i});}
+    cur=add(cur,g);pts.push({d:skip(cur),lb:'Stop',stop:true});
+    return pts;
+  }
+  function paint(active){
+    var pts=plan();
+    var span=Math.max(1,(pts[pts.length-1].d-pts[0].d)/864e5);
+    marks.innerHTML=pts.map(function(p,i){
+      var pos=(p.d-pts[0].d)/864e5/span*86+7;
+      var cls='mk'+(i<=active?' on':'')+(p.stop&&i<=active?' stop':'');
+      var lb=(i===replyIdx)?'Reply lands ✔':p.lb;
+      return '<div class="'+cls+'" style="left:'+pos+'%"><div class="d"></div><div class="lb">'+esc(lb)+
+        '</div><div class="dt">'+fmt(p.d)+' · '+DAY[p.d.getDay()]+'</div></div>';
+    }).join('');
+    fill.style.width=(active<0?0:clamp(active/(pts.length-1)*100,0,100))+'%';
+    return pts;
+  }
+  function line(kind,txt){
+    var d=document.createElement('div');d.className='ln';
+    d.innerHTML='<span class="k">›</span><span class="'+kind+'">'+esc(txt)+'</span>';
+    log.appendChild(d);log.scrollTop=log.scrollHeight;
+    while(log.children.length>40)log.removeChild(log.firstChild);
+  }
+  function clearTimers(){timers.forEach(clearTimeout);timers=[];}
+  function reset(){
+    clearTimers();replyIdx=-1;log.innerHTML='';
+    line('in','Press Run to walk the sequence.');paint(-1);
+  }
+  function refresh(){
+    $('#tlGapV').textContent=gap.value+(gap.value==='1'?' day':' days');
+    clearTimers();replyIdx=-1;paint(-1);
+  }
+  gap.addEventListener('input',refresh);
+  type.addEventListener('change',function(){gap.value=type.value;refresh();Sound.click();});
+  week.addEventListener('click',function(){week.classList.toggle('on');refresh();Sound.click();});
+  $('#tlReset').addEventListener('click',function(){gap.value=3;type.value='3';week.classList.add('on');reset();Sound.ok();});
+  $('#tlReply').addEventListener('click',function(){
+    var pts=plan();
+    if(replyIdx>-1){toast('A reply already landed — reset to run again');return;}
+    replyIdx=1+Math.floor(Math.random()*2);
+    paint(pts.length-1);
+    line('ok','Reply landed on '+fmt(pts[replyIdx].d)+' — stop the sequence and propose one concrete next step.');
+    Sound.ok();toast('Reply landed — remaining touches cancelled','ok');
+  });
+  $('#tlRun').addEventListener('click',function(){
+    clearTimers();replyIdx=-1;log.innerHTML='';
+    var pts=plan();paint(-1);
+    var angles=['Short reminder with the same ask, one line shorter.',
+                'New angle: a shorter slot, or an online session instead.',
+                'Final polite note, then close the row as unresponsive.'];
+    pts.forEach(function(p,i){
+      timers.push(setTimeout(function(){
+        paint(i);
+        if(p.stop){line('er',fmt(p.d)+' — two attempts done. Log Unresponsive and move down the list.');Sound.bad();}
+        else if(i===0){line('in',fmt(p.d)+' — first message sent on the preferred channel.');Sound.advance();}
+        else{line('wa',fmt(p.d)+' — '+angles[i-1]);Sound.click();}
+      },i*760));
+    });
+  });
+  refresh();
+})();
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+paintSettings();
+fit();
+(function(){
+  var h=parseInt((location.hash||'').replace('#',''),10);
+  var start=(!isNaN(h)&&h>=1&&h<=N)?h-1:0;
+  idx=start;
+  slides.forEach(function(s,i){s.classList.toggle('active',i===start);});
+  updateChrome();
+  requestAnimationFrame(function(){
+    slides[start].classList.add('revealed');
+  });
+})();
+window.addEventListener('hashchange',function(){
+  var h=parseInt((location.hash||'').replace('#',''),10);
+  if(!isNaN(h)&&h>=1&&h<=N&&h-1!==idx)go(h-1);
+});
+setTimeout(function(){
+  if(!store.get('hintSeen',false)){
+    toast('Use ← → to navigate · G for all slides · P to autoplay');
+    store.set('hintSeen',true);
+  }
+},1100);
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){fit();sizeThumbs();});}
+
+})();
+</script>
+</body>
+</html>
